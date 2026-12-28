@@ -20,6 +20,8 @@ Progress is stored in the browser (`localStorage`) so a trainee can resume on th
 
 Visitors first see a branded sign-in screen. This is a visual demonstration only: any email and password (or empty fields) open the existing lessons. Typed values are not stored, submitted, or checked against accounts.
 
+The login gate and the full lesson experience share the same **Luminous Pearl & Iridescent Crystal** design: pearl backdrop, frosted glass panels, rose-to-gold actions, and iridescent accent borders.
+
 ## Deploy as a static site
 
 This repo deploys directly as a static site:
