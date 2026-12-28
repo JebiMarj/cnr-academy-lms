@@ -7,7 +7,7 @@
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='15' fill='%23110e1a'/%3E%3Ccircle cx='16' cy='16' r='11' fill='none' stroke='%23F0C98A' stroke-width='1.5'/%3E%3Ccircle cx='16' cy='16' r='4' fill='%23E2476D'/%3E%3C/svg%3E" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Dancing+Script:wght@700&family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@700&family=Inter:wght@400;500;600;700&family=Outfit:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet" />
   <style>
     :root {
       --pink: #E2476D;
@@ -1658,7 +1658,7 @@
       .login-gate-screen { display: none !important; }
     }
 
-    /* Demonstration login gate */
+    /* Demonstration login gate — Concept B: Luminous Pearl & Iridescent Crystal */
     body.login-gate {
       overflow: hidden;
     }
@@ -1671,532 +1671,568 @@
     }
 
     .login-gate-screen {
-      --mx: 50%;
-      --my: 38%;
-      --ivory: #F7F1E6;
-      --ivory-dim: rgba(247, 241, 230, 0.74);
-      --gold-line: #F0C98A;
-      --rose: #E2476D;
+      --pearl-ink: #1c1430;
+      --pearl-muted: #5c5470;
+      --pearl-rose: #b4235d;
       position: fixed;
       inset: 0;
       z-index: 240;
       display: flex;
-      align-items: stretch;
-      justify-content: center;
+      flex-direction: column;
       overflow: hidden;
-      color: var(--ivory);
-      background:
-        radial-gradient(980px 640px at 14% 16%, rgba(226, 71, 109, 0.26), transparent 58%),
-        radial-gradient(860px 560px at 90% 84%, rgba(240, 201, 138, 0.16), transparent 56%),
-        radial-gradient(720px 520px at 72% 8%, rgba(118, 108, 168, 0.28), transparent 62%),
-        linear-gradient(158deg, #07060d 0%, #110e1a 44%, #1a1220 100%);
+      color: var(--pearl-ink);
+      font-family: 'Outfit', 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+      background-color: #fbf9fc;
+      background-image:
+        radial-gradient(900px 520px at 12% 8%, rgba(255, 255, 255, 0.95), transparent 58%),
+        radial-gradient(760px 480px at 88% 18%, rgba(255, 236, 246, 0.7), transparent 60%),
+        radial-gradient(820px 540px at 70% 92%, rgba(232, 236, 255, 0.72), transparent 62%),
+        linear-gradient(150deg, #fffefe 0%, #fbf6fb 42%, #f4f1fb 78%, #f7f4fd 100%);
       opacity: 1;
       transform: scale(1);
       filter: none;
-      transition:
-        opacity 0.78s cubic-bezier(0.22, 1, 0.36, 1),
-        transform 0.78s cubic-bezier(0.22, 1, 0.36, 1),
-        filter 0.78s cubic-bezier(0.22, 1, 0.36, 1),
-        visibility 0.78s;
+      transition: opacity 0.7s cubic-bezier(0.22, 1, 0.36, 1), transform 0.7s cubic-bezier(0.22, 1, 0.36, 1), filter 0.7s ease;
     }
-    .login-gate-screen.is-verifying {
-      filter: saturate(1.08) brightness(1.04);
-    }
+    .login-gate-screen.is-verifying { filter: brightness(1.04) saturate(1.06); }
     .login-gate-screen.is-leaving {
       opacity: 0;
-      transform: scale(1.035);
-      filter: blur(8px);
+      transform: scale(1.02);
+      filter: brightness(1.18);
       pointer-events: none;
     }
-    .login-gate-screen.is-gone {
-      display: none;
-    }
+    .login-gate-screen.is-gone { display: none; }
 
-    .login-atmosphere {
+    .login-gate-screen .login-atmosphere {
       position: absolute;
       inset: 0;
       overflow: hidden;
       pointer-events: none;
       z-index: 0;
     }
-    .login-canvas,
-    .login-veil,
-    .login-spotlight,
-    .login-grain,
-    .login-floor,
-    .login-beams {
+    .login-gate-screen .login-blob {
+      position: absolute;
+      border-radius: 50%;
+      filter: blur(34px);
+      mix-blend-mode: multiply;
+      animation: loginAuroraDrift 18s ease-in-out infinite;
+    }
+    .login-gate-screen .login-blob-rose {
+      width: 420px; height: 320px;
+      left: -80px; top: 40px;
+      background: rgba(255, 70, 142, 0.74);
+    }
+    .login-gate-screen .login-blob-gold {
+      width: 380px; height: 280px;
+      right: -40px; top: 70px;
+      background: rgba(255, 190, 86, 0.74);
+      animation-delay: -4s;
+      animation-duration: 20s;
+    }
+    .login-gate-screen .login-blob-violet {
+      width: 460px; height: 340px;
+      left: 34%; top: 28%;
+      background: rgba(142, 98, 255, 0.66);
+      animation-delay: -8s;
+      animation-duration: 22s;
+    }
+    .login-gate-screen .login-blob-ice {
+      width: 400px; height: 300px;
+      right: 8%; bottom: -40px;
+      background: rgba(88, 190, 255, 0.68);
+      animation-delay: -11s;
+    }
+    .login-gate-screen .login-blob-pink {
+      width: 340px; height: 260px;
+      left: 8%; bottom: 4%;
+      background: rgba(255, 104, 160, 0.5);
+      animation-delay: -6s;
+      animation-duration: 19s;
+    }
+    .login-gate-screen .login-ribbons {
       position: absolute;
       inset: 0;
-      pointer-events: none;
+      width: 100%;
+      height: 100%;
     }
-    .login-canvas { z-index: 0; }
-    .login-veil {
-      z-index: 1;
-      background:
-        radial-gradient(ellipse 70% 60% at 28% 48%, rgba(7, 6, 13, 0.18), transparent 70%),
-        linear-gradient(90deg, rgba(7, 6, 13, 0.28) 0%, transparent 42%, rgba(7, 6, 13, 0.22) 100%);
-    }
-    .login-spotlight {
-      z-index: 1;
-      background: radial-gradient(520px circle at var(--mx) var(--my), rgba(240, 201, 138, 0.13), transparent 62%);
-      mix-blend-mode: screen;
-    }
-    .login-grain {
-      z-index: 2;
-      opacity: 0.05;
-      mix-blend-mode: overlay;
-      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.55'/%3E%3C/svg%3E");
-    }
-    .login-beams {
-      z-index: 1;
-      overflow: hidden;
-      inset: 0;
-    }
-    .login-beams span {
+    .login-gate-screen .login-column {
       position: absolute;
-      top: -30%;
-      width: min(22vw, 280px);
-      height: 160%;
-      background: linear-gradient(180deg, transparent 0%, rgba(240, 201, 138, 0.09) 42%, rgba(226, 71, 109, 0.05) 58%, transparent 100%);
-      filter: blur(10px);
-      transform-origin: top center;
-      animation: loginBeam 16s ease-in-out infinite;
-    }
-    .login-beams span:nth-child(1) { left: 8%; transform: rotate(16deg); }
-    .login-beams span:nth-child(2) { left: 38%; width: min(14vw, 180px); opacity: 0.7; animation-delay: -6s; transform: rotate(-10deg); }
-    .login-beams span:nth-child(3) { right: 6%; transform: rotate(12deg); animation-delay: -11s; }
-
-    .login-floor {
-      z-index: 1;
-      top: auto;
-      height: 46%;
-      background-image:
-        linear-gradient(rgba(247, 241, 230, 0.055) 1px, transparent 1px),
-        linear-gradient(90deg, rgba(247, 241, 230, 0.055) 1px, transparent 1px);
-      background-size: 72px 72px;
-      transform: perspective(520px) rotateX(62deg);
-      transform-origin: center top;
-      -webkit-mask-image: linear-gradient(to bottom, transparent 0%, #000 28%, transparent 92%);
-      mask-image: linear-gradient(to bottom, transparent 0%, #000 28%, transparent 92%);
+      top: 0;
+      bottom: 0;
+      width: 1px;
+      background: linear-gradient(180deg, transparent, rgba(255, 255, 255, 0.85), rgba(196, 176, 255, 0.28), transparent);
       opacity: 0.7;
     }
+    .login-gate-screen .login-column-left { left: 7.2%; }
+    .login-gate-screen .login-column-right { left: 92.4%; }
+    .login-gate-screen .login-grain {
+      position: absolute;
+      inset: 0;
+      opacity: 0.035;
+      background-image: radial-gradient(rgba(28, 20, 48, 0.9) 0.6px, transparent 0.7px);
+      background-size: 7px 7px;
+    }
 
-    .login-frame {
+    .login-gate-screen .login-topbar {
       position: relative;
       z-index: 3;
-      width: min(1240px, calc(100% - 72px));
-      margin: auto;
-      display: grid;
-      grid-template-columns: minmax(0, 1.18fr) minmax(360px, 430px);
-      gap: 56px;
-      align-items: center;
-      padding: 48px 0;
-    }
-
-    .login-stage {
-      position: relative;
       display: flex;
-      flex-direction: column;
-      align-items: flex-start;
-      min-width: 0;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      padding: 18px 28px 0;
+      flex-shrink: 0;
     }
-    .login-stage > * {
-      animation: loginRise 0.95s cubic-bezier(0.16, 1, 0.3, 1) both;
-    }
-    .login-stage > *:nth-child(1) { animation-delay: 0.04s; }
-    .login-stage > *:nth-child(2) { animation-delay: 0.12s; }
-    .login-stage > *:nth-child(3) { animation-delay: 0.2s; }
-    .login-stage > *:nth-child(4) { animation-delay: 0.3s; }
-    .login-stage > *:nth-child(5) { animation-delay: 0.4s; }
-    .login-stage > *:nth-child(6) { animation-delay: 0.5s; }
-
-    .login-badge {
+    .login-gate-screen .login-brand-pill,
+    .login-gate-screen .login-status-pill {
       display: inline-flex;
       align-items: center;
       gap: 10px;
-      padding: 7px 14px 7px 10px;
+      background: rgba(255, 255, 255, 0.62);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border: 1px solid rgba(255, 255, 255, 0.78);
+      box-shadow: 0 10px 30px rgba(92, 64, 140, 0.08), inset 0 1px 0 rgba(255, 255, 255, 0.9);
+    }
+    .login-gate-screen .login-brand-pill {
+      padding: 8px 16px 8px 8px;
       border-radius: 999px;
-      border: 1px solid rgba(240, 201, 138, 0.38);
-      background: rgba(255, 255, 255, 0.04);
-      color: #F6D7A2;
+      min-width: 0;
+    }
+    .login-gate-screen .login-logo-crop {
+      width: 36px;
+      height: 36px;
+      border-radius: 11px;
+      overflow: hidden;
+      flex-shrink: 0;
+      background: #fff;
+    }
+    .login-gate-screen .login-brand-pill img,
+    .login-gate-screen .login-emblem img {
+      display: block;
+      mix-blend-mode: multiply;
+      max-width: none;
+      object-fit: cover;
+      object-position: left center;
+    }
+    .login-gate-screen .login-brand-pill img {
+      width: 128px;
+      height: 36px;
+    }
+    .login-gate-screen .login-brand-copy {
+      display: flex;
+      flex-direction: column;
+      min-width: 0;
+    }
+    .login-gate-screen .login-brand-copy strong {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: 14px;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      color: var(--pearl-ink);
+      line-height: 1.1;
+      white-space: nowrap;
+    }
+    .login-gate-screen .login-brand-copy span {
+      margin-top: 2px;
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: #7a708c;
+    }
+    .login-gate-screen .login-topbar-right {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-shrink: 0;
+    }
+    .login-gate-screen .login-status-pill {
+      padding: 9px 14px;
+      border-radius: 999px;
       font-family: 'Plus Jakarta Sans', sans-serif;
       font-size: 11px;
-      font-weight: 700;
-      letter-spacing: 0.16em;
+      font-weight: 800;
+      letter-spacing: 0.08em;
       text-transform: uppercase;
-      margin-bottom: 28px;
-      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.08);
+      color: #3d3454;
+      white-space: nowrap;
     }
-    .login-badge-live {
+    .login-gate-screen .login-status-pill.is-executive { color: #b4235d; }
+    .login-gate-screen .login-glow-dot {
       width: 8px;
       height: 8px;
       border-radius: 50%;
-      background: #7DFFC3;
-      box-shadow: 0 0 0 4px rgba(125, 255, 195, 0.16), 0 0 14px rgba(125, 255, 195, 0.8);
-      animation: loginLive 2.4s ease-in-out infinite;
-    }
-    .login-badge-sep {
-      width: 1px;
-      height: 12px;
-      background: rgba(240, 201, 138, 0.4);
+      background: linear-gradient(135deg, #ff5c98, #f2b94a);
+      box-shadow: 0 0 0 4px rgba(255, 92, 152, 0.16), 0 0 12px rgba(242, 185, 74, 0.8);
+      animation: loginDotPulse 2.6s ease-in-out infinite;
     }
 
-    .login-identity {
-      display: flex;
-      align-items: center;
-      gap: 22px;
-      margin-bottom: 18px;
-    }
-    .login-emblem {
+    .login-gate-screen .login-frame {
       position: relative;
-      width: 108px;
-      height: 108px;
-      flex-shrink: 0;
-    }
-    .login-emblem svg {
-      width: 100%;
-      height: 100%;
-      display: block;
-      overflow: visible;
-    }
-    .login-emblem-ring {
-      transform-origin: 80px 80px;
-      animation: loginOrbit 22s linear infinite;
-    }
-    .login-emblem-ring-rev {
-      transform-origin: 80px 80px;
-      animation: loginOrbit 28s linear infinite reverse;
-    }
-    .login-logo-plate {
-      display: flex;
+      z-index: 2;
+      width: min(1240px, calc(100% - 64px));
+      margin: auto;
+      display: grid;
+      grid-template-columns: 1.08fr 0.92fr;
+      gap: 36px;
       align-items: center;
-      padding: 12px 16px;
-      border-radius: 18px;
-      background: rgba(255, 255, 255, 0.96);
-      box-shadow:
-        0 18px 40px rgba(0, 0, 0, 0.28),
-        0 0 0 1px rgba(255, 255, 255, 0.4),
-        0 0 36px rgba(240, 201, 138, 0.12);
-    }
-    .login-logo-plate img {
-      height: 54px;
-      width: auto;
-      display: block;
-      border-radius: 8px;
-    }
-    .login-logo-plate img:not([src]),
-    .login-logo-plate img[src=""] {
-      visibility: hidden;
-      min-width: 168px;
-      min-height: 54px;
+      padding: 18px 0 28px;
+      min-height: 0;
+      flex: 1;
     }
 
-    .login-kicker {
-      font-family: 'Dancing Script', cursive;
-      font-size: clamp(32px, 3.6vw, 46px);
-      color: #F7B3C4;
-      line-height: 1;
-      margin: 6px 0 2px;
+    .login-gate-screen .login-hero { min-width: 0; }
+    .login-gate-screen .login-kicker {
+      display: inline-flex;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 16px;
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: 12px;
+      font-weight: 800;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: #6d6284;
     }
-    .login-stage h1 {
-      font-family: 'Cormorant Garamond', 'Times New Roman', serif;
-      color: var(--ivory);
-      font-weight: 500;
-      font-size: clamp(64px, 8.4vw, 108px);
-      letter-spacing: -0.035em;
-      line-height: 0.88;
+    .login-gate-screen .login-kicker::before {
+      content: "";
+      width: 42px;
+      height: 3px;
+      border-radius: 99px;
+      background: linear-gradient(90deg, #ff5c98, #f2b94a, #a58cff);
+      box-shadow: 0 0 12px rgba(255, 92, 152, 0.35);
+    }
+    .login-gate-screen .login-hero h1 {
       margin: 0 0 16px;
-      text-shadow: 0 18px 50px rgba(0, 0, 0, 0.35);
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-weight: 800;
+      font-size: 68px;
+      line-height: 0.98;
+      letter-spacing: -0.045em;
+      color: #1c1430;
     }
-    .login-stage h1 em {
-      font-style: italic;
-      font-weight: 500;
-      background: linear-gradient(100deg, #FFFFFF 8%, #F6D7A2 48%, #F0A0B6 100%);
+    .login-gate-screen .login-hero h1 span { display: block; }
+    .login-gate-screen .login-hero h1 .login-gradient-line {
+      background: linear-gradient(100deg, #e63e7a 0%, #f08a3c 34%, #c45ad6 68%, #5aa7e8 100%);
       -webkit-background-clip: text;
       background-clip: text;
       color: transparent;
     }
-    .login-rule {
-      width: 108px;
-      height: 2px;
-      border-radius: 99px;
-      background: linear-gradient(90deg, #F0C98A, #E2476D 70%, transparent);
-      margin: 4px 0 18px;
-      box-shadow: 0 0 18px rgba(240, 201, 138, 0.45);
-    }
-    .login-lead {
+    .login-gate-screen .login-lead {
       max-width: 520px;
-      color: rgba(247, 241, 230, 0.8);
-      font-size: 16.5px;
-      line-height: 1.7;
-      margin-bottom: 28px;
+      margin: 0 0 22px;
+      font-size: 16px;
+      line-height: 1.6;
+      color: #4e4664;
     }
-    .login-lead-short { display: none; }
-
-    .login-metrics {
+    .login-gate-screen .login-features {
       display: grid;
       grid-template-columns: repeat(3, minmax(0, 1fr));
       gap: 12px;
-      width: min(540px, 100%);
       margin: 0;
       padding: 0;
       list-style: none;
     }
-    .login-metric {
-      padding: 14px 14px 13px;
-      border-radius: 16px;
-      background: linear-gradient(180deg, rgba(255, 255, 255, 0.07), rgba(255, 255, 255, 0.03));
-      border: 1px solid rgba(247, 241, 230, 0.1);
-      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.06);
-      backdrop-filter: blur(12px);
-    }
-    .login-metric strong {
-      display: block;
-      font-family: 'Cormorant Garamond', serif;
-      font-size: 28px;
-      font-weight: 600;
-      line-height: 1;
-      color: #F6D7A2;
-      margin-bottom: 6px;
-    }
-    .login-metric span {
-      display: block;
-      font-size: 12px;
-      line-height: 1.35;
-      color: rgba(247, 241, 230, 0.7);
-    }
-    .login-oath {
-      margin-top: 22px;
-      font-family: 'Plus Jakarta Sans', sans-serif;
-      font-size: 11px;
-      font-weight: 700;
-      letter-spacing: 0.22em;
-      color: rgba(246, 215, 162, 0.78);
-    }
-
-    .login-card-shell {
+    .login-gate-screen .login-feature {
       position: relative;
-      border-radius: 32px;
-      padding: 1.5px;
       overflow: hidden;
-      background: linear-gradient(145deg, rgba(246, 215, 162, 0.72), rgba(226, 71, 109, 0.42) 46%, rgba(154, 148, 200, 0.5));
-      box-shadow:
-        0 40px 100px rgba(0, 0, 0, 0.48),
-        0 0 0 1px rgba(240, 201, 138, 0.08),
-        0 0 90px rgba(226, 71, 109, 0.12);
-      animation: loginRise 1.05s 0.22s cubic-bezier(0.16, 1, 0.3, 1) both;
-      transition: box-shadow 0.35s ease, transform 0.35s ease;
+      padding: 14px 13px 13px;
+      border-radius: 20px;
+      background: linear-gradient(160deg, rgba(255, 255, 255, 0.78), rgba(255, 255, 255, 0.42));
+      border: 1px solid rgba(255, 255, 255, 0.82);
+      box-shadow: 0 12px 28px rgba(88, 64, 130, 0.08), inset 0 1px 0 rgba(255, 255, 255, 0.95);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      transition: transform 0.25s ease, box-shadow 0.25s ease;
     }
-    .login-card-shell:hover,
-    .login-card-shell:focus-within {
-      transform: translateY(-3px);
-      box-shadow:
-        0 48px 110px rgba(0, 0, 0, 0.52),
-        0 0 0 1px rgba(240, 201, 138, 0.28),
-        0 0 80px rgba(240, 201, 138, 0.12);
-    }
-    .login-card-orbit {
-      position: absolute;
-      width: 160%;
-      height: 160%;
-      left: -30%;
-      top: -30%;
-      background: conic-gradient(
-        from 0deg,
-        transparent 0deg,
-        transparent 48deg,
-        rgba(246, 215, 162, 0.15) 62deg,
-        rgba(246, 215, 162, 0.98) 78deg,
-        rgba(226, 71, 109, 0.95) 96deg,
-        rgba(246, 215, 162, 0.2) 118deg,
-        transparent 140deg,
-        transparent 360deg
-      );
-      animation: loginOrbit 6.8s linear infinite;
-    }
-    .login-card {
-      position: relative;
-      z-index: 1;
-      border-radius: 30.5px;
-      padding: 34px 32px 28px;
-      background:
-        linear-gradient(180deg, rgba(255, 255, 255, 0.06), transparent 28%),
-        linear-gradient(165deg, rgba(28, 24, 42, 0.94) 0%, rgba(10, 8, 16, 0.96) 100%);
-      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.12);
-      backdrop-filter: blur(22px);
-      -webkit-backdrop-filter: blur(22px);
-    }
-    .login-card::before {
+    .login-gate-screen .login-feature::after {
       content: "";
       position: absolute;
-      left: 28px;
-      right: 28px;
-      top: 0;
-      height: 1px;
-      background: linear-gradient(90deg, transparent, rgba(246, 215, 162, 0.7), transparent);
+      inset: 0;
+      background: linear-gradient(125deg, transparent 30%, rgba(255, 255, 255, 0.55) 48%, transparent 64%);
+      transform: translateX(-120%);
+      transition: transform 0.7s ease;
       pointer-events: none;
     }
-    .login-card-kicker {
+    .login-gate-screen .login-feature:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 16px 32px rgba(88, 64, 130, 0.12), inset 0 1px 0 rgba(255, 255, 255, 0.95);
+    }
+    .login-gate-screen .login-feature:hover::after { transform: translateX(120%); }
+    .login-gate-screen .login-feature-icon {
+      width: 34px;
+      height: 34px;
+      border-radius: 11px;
+      display: grid;
+      place-items: center;
+      color: #fff;
+      margin-bottom: 10px;
+      box-shadow: 0 8px 16px rgba(80, 40, 90, 0.16);
+    }
+    .login-gate-screen .login-feature-icon svg { width: 18px; height: 18px; }
+    .login-gate-screen .login-feature-icon.rose { background: linear-gradient(145deg, #ff5c98, #d9266a); }
+    .login-gate-screen .login-feature-icon.gold { background: linear-gradient(145deg, #f2b94a, #cf8a16); }
+    .login-gate-screen .login-feature-icon.violet { background: linear-gradient(145deg, #a58cff, #6d4fe0); }
+    .login-gate-screen .login-feature strong {
+      display: block;
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: 13.5px;
+      font-weight: 800;
+      color: #1c1430;
+      margin-bottom: 4px;
+    }
+    .login-gate-screen .login-feature span {
+      display: block;
+      font-size: 12px;
+      line-height: 1.4;
+      color: #5c5470;
+    }
+    .login-gate-screen .login-oath {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      margin: 18px 0 0;
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: 12px;
+      font-weight: 800;
+      letter-spacing: 0.16em;
+      color: #6a3d78;
+    }
+    .login-gate-screen .login-gem {
+      width: 10px;
+      height: 10px;
+      transform: rotate(45deg);
+      border-radius: 2px;
+      background: linear-gradient(135deg, #ff8fbe, #ffd48a, #c4b0ff);
+      box-shadow: 0 0 12px rgba(255, 143, 190, 0.8);
+    }
+
+    .login-gate-screen .login-card-stage {
+      position: relative;
+      min-width: 0;
+      padding: 18px 8px 8px;
+    }
+    .login-gate-screen .login-depth {
+      position: absolute;
+      inset: 28px 18px 10px;
+      border-radius: 30px;
+      background: linear-gradient(160deg, rgba(255, 255, 255, 0.55), rgba(255, 255, 255, 0.22));
+      border: 1px solid rgba(255, 255, 255, 0.7);
+      box-shadow: 0 18px 40px rgba(120, 80, 160, 0.08);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      pointer-events: none;
+    }
+    .login-gate-screen .login-depth-a { transform: rotate(7deg); }
+    .login-gate-screen .login-depth-b { transform: rotate(-5deg); inset: 22px 10px 16px; }
+    .login-gate-screen .login-card-frame {
+      position: relative;
+      z-index: 1;
+      padding: 2px;
+      border-radius: 32px;
+      background: linear-gradient(135deg, #ff8fbe 0%, #ffd48a 28%, #ffffff 48%, #c4b0ff 72%, #8fd4ff 100%);
+      background-size: 220% 220%;
+      animation: loginBorderShimmer 7.5s ease-in-out infinite;
+      box-shadow: 0 28px 60px rgba(196, 90, 160, 0.16), 0 10px 28px rgba(120, 110, 210, 0.12);
+      transition: transform 0.28s ease, box-shadow 0.28s ease;
+    }
+    .login-gate-screen .login-card-frame:hover,
+    .login-gate-screen .login-card-frame:focus-within {
+      transform: translateY(-3px);
+      box-shadow: 0 34px 70px rgba(196, 90, 160, 0.2), 0 12px 30px rgba(120, 110, 210, 0.16);
+    }
+    .login-gate-screen .login-card {
+      position: relative;
+      overflow: hidden;
+      border-radius: 30px;
+      padding: 26px 26px 20px;
+      background:
+        radial-gradient(180px 120px at 0% 0%, rgba(255, 143, 190, 0.22), transparent 70%),
+        radial-gradient(180px 120px at 100% 100%, rgba(143, 212, 255, 0.24), transparent 70%),
+        linear-gradient(180deg, rgba(255, 255, 255, 0.82), rgba(255, 252, 255, 0.68));
+      backdrop-filter: blur(24px);
+      -webkit-backdrop-filter: blur(24px);
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.95);
+    }
+    .login-gate-screen .login-card-head {
       display: flex;
       align-items: center;
-      gap: 8px;
+      gap: 12px;
+      margin-bottom: 14px;
+    }
+    .login-gate-screen .login-emblem {
+      width: 52px;
+      height: 52px;
+      border-radius: 16px;
+      display: grid;
+      place-items: center;
+      background: linear-gradient(160deg, #fffefe, #f6f1fb);
+      border: 1px solid rgba(255, 255, 255, 0.95);
+      box-shadow: 0 8px 18px rgba(120, 80, 150, 0.1), inset 0 1px 0 #fff;
+      flex-shrink: 0;
+      overflow: hidden;
+    }
+    .login-gate-screen .login-emblem img {
+      width: 186px;
+      height: 52px;
+    }
+    .login-gate-screen .login-card-kicker {
       font-family: 'Plus Jakarta Sans', sans-serif;
       font-size: 11px;
-      font-weight: 700;
-      letter-spacing: 0.2em;
+      font-weight: 800;
+      letter-spacing: 0.16em;
       text-transform: uppercase;
-      color: #F6D7A2;
-      margin-bottom: 12px;
+      color: #b4235d;
+      margin-bottom: 3px;
     }
-    .login-card-kicker::before {
-      content: "";
-      width: 18px;
-      height: 1px;
-      background: #F0C98A;
-      box-shadow: 0 0 8px rgba(240, 201, 138, 0.8);
-    }
-    .login-card h2 {
-      font-family: 'Cormorant Garamond', serif;
-      color: var(--ivory);
-      font-size: 40px;
-      font-weight: 500;
+    .login-gate-screen .login-card h2 {
+      margin: 0;
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: 28px;
+      font-weight: 800;
       letter-spacing: -0.03em;
-      line-height: 1;
-      margin-bottom: 10px;
+      color: #1c1430;
+      line-height: 1.05;
     }
-    .login-card-lead {
-      color: rgba(247, 241, 230, 0.72);
-      font-size: 14.5px;
-      line-height: 1.55;
-      margin-bottom: 26px;
+    .login-gate-screen .login-card-lead {
+      margin: 0 0 18px;
+      font-size: 14px;
+      line-height: 1.5;
+      color: #5c5470;
     }
-    .login-field { margin-bottom: 16px; }
-    .login-field label {
+    .login-gate-screen .login-field { margin-bottom: 14px; }
+    .login-gate-screen .login-field label {
       display: block;
+      margin-bottom: 7px;
       font-size: 12.5px;
       font-weight: 700;
-      color: rgba(247, 241, 230, 0.88);
-      margin-bottom: 8px;
+      color: #2c2442;
     }
-    .login-input-wrap { position: relative; }
-    .login-input-wrap svg {
+    .login-gate-screen .login-input-wrap { position: relative; }
+    .login-gate-screen .login-input-wrap > svg {
       position: absolute;
-      left: 15px;
+      left: 14px;
       top: 50%;
       transform: translateY(-50%);
       width: 18px;
       height: 18px;
-      color: rgba(247, 241, 230, 0.5);
+      color: #8a809c;
       pointer-events: none;
       transition: color 0.2s ease;
     }
-    .login-input-wrap:focus-within svg { color: #F6D7A2; }
-    .login-field input {
+    .login-gate-screen .login-input-wrap:focus-within > svg { color: #d9266a; }
+    .login-gate-screen .login-field input {
       width: 100%;
-      height: 52px;
+      height: 50px;
       border-radius: 14px;
-      border: 1px solid rgba(247, 241, 230, 0.14);
-      background: rgba(255, 255, 255, 0.035);
-      color: #F7F1E6;
-      font-size: 15px;
+      border: 1px solid rgba(92, 72, 130, 0.14);
+      background: rgba(255, 255, 255, 0.78);
+      color: #1c1430;
       font-family: inherit;
-      padding: 0 46px 0 44px;
+      font-size: 15px;
+      padding: 0 46px 0 42px;
       outline: none;
-      transition: border-color 0.2s ease, box-shadow 0.2s ease, background 0.2s ease, transform 0.2s ease;
+      transition: border-color 0.2s ease, box-shadow 0.2s ease, background 0.2s ease;
     }
-    .login-field input::placeholder { color: rgba(247, 241, 230, 0.62); }
-    .login-field input:hover {
-      border-color: rgba(247, 241, 230, 0.28);
-      background: rgba(255, 255, 255, 0.05);
+    .login-gate-screen .login-field input::placeholder { color: #8d849c; }
+    .login-gate-screen .login-field input:hover {
+      border-color: rgba(214, 80, 140, 0.28);
+      background: #fff;
     }
-    .login-field input:focus {
-      border-color: rgba(240, 201, 138, 0.85);
-      background: rgba(255, 255, 255, 0.06);
-      box-shadow: 0 0 0 4px rgba(226, 71, 109, 0.16), 0 0 24px rgba(240, 201, 138, 0.08);
+    .login-gate-screen .login-field input:focus {
+      border-color: rgba(226, 62, 122, 0.55);
+      background: #fff;
+      box-shadow: 0 0 0 4px rgba(255, 143, 190, 0.22);
     }
-    .login-toggle-pass {
+    .login-gate-screen .login-toggle-pass {
       position: absolute;
-      right: 8px;
+      right: 7px;
       top: 50%;
       transform: translateY(-50%);
       width: 36px;
       height: 36px;
       border: none;
-      background: transparent;
-      color: rgba(247, 241, 230, 0.62);
-      cursor: pointer;
       border-radius: 10px;
+      background: transparent;
+      color: #6d6480;
+      cursor: pointer;
       display: inline-flex;
       align-items: center;
       justify-content: center;
+      transition: background 0.2s ease, color 0.2s ease;
     }
-    .login-toggle-pass:hover,
-    .login-toggle-pass:focus-visible {
-      color: #fff;
-      background: rgba(255, 255, 255, 0.08);
+    .login-gate-screen .login-toggle-pass:hover,
+    .login-gate-screen .login-toggle-pass:focus-visible {
+      color: #1c1430;
+      background: rgba(226, 62, 122, 0.08);
     }
-    .login-toggle-pass:focus-visible,
-    .login-submit:focus-visible {
-      outline: 2px solid #F6D7A2;
+    .login-gate-screen .login-toggle-pass:focus-visible,
+    .login-gate-screen .login-submit:focus-visible {
+      outline: 2px solid #c02666;
       outline-offset: 3px;
     }
-    .login-submit {
-      position: relative;
+    .login-gate-screen .login-submit {
       width: 100%;
-      height: 54px;
-      margin-top: 8px;
+      height: 52px;
+      margin-top: 4px;
       border: none;
       border-radius: 14px;
-      overflow: hidden;
       cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      color: #fff;
       font-family: 'Plus Jakarta Sans', sans-serif;
       font-size: 15px;
       font-weight: 800;
-      letter-spacing: 0.03em;
-      color: #fff;
-      background: linear-gradient(135deg, #E85A7C 0%, #C63358 46%, #A33A62 78%, #C9843A 160%);
-      box-shadow: 0 14px 32px rgba(198, 51, 88, 0.38), inset 0 1px 0 rgba(255, 255, 255, 0.22);
+      letter-spacing: 0.01em;
+      background: linear-gradient(100deg, #e63e7a 0%, #f06a4a 46%, #d9a441 100%);
+      box-shadow: 0 14px 28px rgba(230, 62, 122, 0.28), inset 0 1px 0 rgba(255, 255, 255, 0.28);
       transition: transform 0.2s ease, box-shadow 0.2s ease, filter 0.2s ease;
     }
-    .login-submit::after {
-      content: "";
-      position: absolute;
-      inset: 0;
-      background: linear-gradient(105deg, transparent 32%, rgba(255, 255, 255, 0.32) 50%, transparent 68%);
-      transform: translateX(-130%);
-      transition: transform 0.65s ease;
+    .login-gate-screen .login-submit svg {
+      width: 18px;
+      height: 18px;
+      transition: transform 0.2s ease;
     }
-    .login-submit:hover {
+    .login-gate-screen .login-submit:hover {
       transform: translateY(-1px);
-      filter: brightness(1.05);
-      box-shadow: 0 18px 36px rgba(198, 51, 88, 0.46), inset 0 1px 0 rgba(255, 255, 255, 0.28);
+      filter: brightness(1.04);
+      box-shadow: 0 18px 32px rgba(230, 62, 122, 0.34), inset 0 1px 0 rgba(255, 255, 255, 0.32);
     }
-    .login-submit:hover::after { transform: translateX(130%); }
-    .login-submit:active { transform: translateY(0); }
-    .login-submit:disabled {
+    .login-gate-screen .login-submit:hover svg { transform: translateX(3px); }
+    .login-gate-screen .login-submit:active { transform: translateY(0); }
+    .login-gate-screen .login-submit:disabled {
       opacity: 0.78;
       cursor: wait;
       transform: none;
     }
-    .login-demo-note {
-      margin-top: 16px;
+    .login-gate-screen .login-demo-note {
+      margin: 14px 0 0;
       text-align: center;
       font-size: 12.5px;
-      line-height: 1.55;
-      color: rgba(247, 241, 230, 0.68);
+      line-height: 1.5;
+      color: #5c5470;
     }
-    .login-footer-mark {
-      margin-top: 18px;
-      padding-top: 14px;
-      border-top: 1px solid rgba(247, 241, 230, 0.08);
-      text-align: center;
+    .login-gate-screen .login-card-foot {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-top: 14px;
+      padding-top: 12px;
+      border-top: 1px solid rgba(92, 72, 130, 0.1);
+      font-family: 'Plus Jakarta Sans', sans-serif;
       font-size: 11px;
-      letter-spacing: 0.16em;
+      font-weight: 800;
+      letter-spacing: 0.12em;
       text-transform: uppercase;
-      color: rgba(246, 215, 162, 0.78);
+      color: #6d6480;
     }
+    .login-gate-screen .login-card-foot span:last-child { color: #c02666; }
 
-    .login-verify {
+    .login-gate-screen .login-verify {
       position: absolute;
       inset: 0;
       z-index: 6;
@@ -2205,187 +2241,191 @@
       pointer-events: none;
       opacity: 0;
       visibility: hidden;
+      background: radial-gradient(circle at 50% 46%, rgba(255, 255, 255, 0.28), rgba(251, 249, 252, 0.62));
       transition: opacity 0.35s ease, visibility 0.35s ease;
-      background: radial-gradient(circle at 50% 48%, rgba(12, 8, 18, 0.28), rgba(7, 6, 13, 0.55));
     }
     .login-gate-screen.is-verifying .login-verify {
       opacity: 1;
       visibility: visible;
     }
-    .login-gate-screen.is-verifying .login-frame {
-      opacity: 0.18;
-      filter: blur(2px);
-      transform: scale(0.985);
-      transition: opacity 0.45s ease, filter 0.45s ease, transform 0.45s ease;
+    .login-gate-screen.is-verifying .login-frame,
+    .login-gate-screen.is-verifying .login-topbar {
+      opacity: 0.22;
+      filter: blur(1.5px);
+      transition: opacity 0.4s ease, filter 0.4s ease;
     }
-    .login-verify-core {
-      position: relative;
-      width: min(320px, 78vw);
+    .login-gate-screen .login-verify-core {
       text-align: center;
-      animation: loginVerifyIn 0.7s cubic-bezier(0.16, 1, 0.3, 1) both;
+      animation: loginVerifyIn 0.65s cubic-bezier(0.16, 1, 0.3, 1) both;
     }
-    .login-verify-rings {
+    .login-gate-screen .login-verify-rings {
       position: relative;
-      width: 132px;
-      height: 132px;
-      margin: 0 auto 18px;
+      width: 124px;
+      height: 124px;
+      margin: 0 auto 16px;
     }
-    .login-verify-rings span {
+    .login-gate-screen .login-verify-rings span {
       position: absolute;
       inset: 0;
       border-radius: 50%;
-      border: 1px solid rgba(240, 201, 138, 0.55);
-      animation: loginPulseRing 1.15s ease-out both;
+      border: 1.5px solid rgba(255, 143, 190, 0.7);
+      animation: loginPulseRing 1.05s ease-out both;
     }
-    .login-verify-rings span:nth-child(2) {
+    .login-gate-screen .login-verify-rings span:nth-child(2) {
       inset: 14px;
-      border-color: rgba(226, 71, 109, 0.55);
-      animation-delay: 0.12s;
+      border-color: rgba(196, 176, 255, 0.8);
+      animation-delay: 0.1s;
     }
-    .login-verify-rings span:nth-child(3) {
-      inset: 30px;
-      border-color: rgba(247, 241, 230, 0.7);
-      background: radial-gradient(circle, rgba(240, 201, 138, 0.18), rgba(10, 8, 16, 0.2));
-      animation-delay: 0.22s;
+    .login-gate-screen .login-verify-rings span:nth-child(3) {
+      inset: 28px;
+      border-color: rgba(143, 212, 255, 0.9);
+      background: radial-gradient(circle, rgba(255, 255, 255, 0.95), rgba(255, 244, 250, 0.7));
+      box-shadow: 0 0 30px rgba(255, 180, 210, 0.45);
+      animation-delay: 0.18s;
     }
-    .login-verify-lock {
+    .login-gate-screen .login-verify-lock {
       position: absolute;
       inset: 0;
       display: grid;
       place-items: center;
-      color: #F6D7A2;
+      color: #c02666;
     }
-    .login-verify-lock svg { width: 28px; height: 28px; }
-    .login-verify-kicker {
+    .login-gate-screen .login-verify-lock svg { width: 26px; height: 26px; }
+    .login-gate-screen .login-verify-kicker {
       font-family: 'Plus Jakarta Sans', sans-serif;
       font-size: 11px;
       font-weight: 800;
-      letter-spacing: 0.24em;
+      letter-spacing: 0.2em;
       text-transform: uppercase;
-      color: #F6D7A2;
-      margin-bottom: 8px;
+      color: #b4235d;
+      margin-bottom: 6px;
     }
-    .login-verify-title {
-      font-family: 'Cormorant Garamond', serif;
-      font-size: 36px;
-      font-weight: 500;
-      color: #F7F1E6;
-      line-height: 1;
+    .login-gate-screen .login-verify-title {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: 32px;
+      font-weight: 800;
+      letter-spacing: -0.03em;
+      color: #1c1430;
     }
-    .login-verify-status {
-      margin-top: 10px;
-      font-size: 13.5px;
-      color: rgba(247, 241, 230, 0.74);
+    .login-gate-screen .login-verify-status {
+      margin-top: 8px;
+      font-size: 14px;
+      color: #5c5470;
     }
 
-    @keyframes loginRise {
-      from { opacity: 0; transform: translateY(22px); }
-      to { opacity: 1; transform: none; }
+    @keyframes loginAuroraDrift {
+      0%, 100% { transform: translate3d(0, 0, 0) scale(1); }
+      50% { transform: translate3d(28px, -18px, 0) scale(1.06); }
     }
-    @keyframes loginOrbit {
-      to { transform: rotate(360deg); }
+    @keyframes loginBorderShimmer {
+      0%, 100% { background-position: 0% 50%; }
+      50% { background-position: 100% 50%; }
     }
-    @keyframes loginBeam {
-      0%, 100% { opacity: 0.35; }
-      50% { opacity: 0.9; }
-    }
-    @keyframes loginLive {
+    @keyframes loginDotPulse {
       0%, 100% { transform: scale(1); opacity: 1; }
-      50% { transform: scale(0.82); opacity: 0.7; }
+      50% { transform: scale(0.86); opacity: 0.75; }
     }
     @keyframes loginPulseRing {
       from { transform: scale(0.72); opacity: 0; }
-      40% { opacity: 1; }
+      45% { opacity: 1; }
       to { transform: scale(1); opacity: 0.95; }
     }
     @keyframes loginVerifyIn {
-      from { opacity: 0; transform: translateY(12px) scale(0.96); }
+      from { opacity: 0; transform: translateY(10px) scale(0.97); }
       to { opacity: 1; transform: none; }
     }
 
+    @media (max-width: 1100px) {
+      .login-gate-screen .login-hero h1 { font-size: clamp(42px, 5.4vw, 60px); }
+      .login-gate-screen .login-frame { gap: 24px; }
+    }
     @media (max-width: 980px) {
-      .login-frame {
+      .login-gate-screen { overflow: auto; }
+      .login-gate-screen .login-topbar { padding: 14px 16px 0; }
+      .login-gate-screen .login-status-pill.is-executive { display: none; }
+      .login-gate-screen .login-frame {
         grid-template-columns: 1fr;
-        width: min(520px, calc(100% - 28px));
-        gap: 22px;
-        padding: 28px 0 36px;
+        width: min(560px, calc(100% - 28px));
+        gap: 18px;
+        padding: 16px 0 24px;
+        align-items: stretch;
       }
-      .login-stage { align-items: center; text-align: center; }
-      .login-identity { justify-content: center; }
-      .login-lead, .login-rule { margin-left: auto; margin-right: auto; }
-      .login-metrics { margin: 0 auto; }
-      .login-card h2 { font-size: 34px; }
-      .login-stage h1 { font-size: clamp(56px, 12vw, 78px); }
+      .login-gate-screen .login-hero h1 { font-size: clamp(36px, 8vw, 52px); }
+      .login-gate-screen .login-card-stage { padding: 4px 2px 2px; }
     }
     @media (max-width: 560px) {
-      .login-gate-screen { overflow: auto; }
-      .login-frame {
-        width: calc(100% - 24px);
-        padding: 14px 0 16px;
-        gap: 12px;
+      .login-gate-screen .login-topbar { padding: 10px 12px 0; gap: 8px; }
+      .login-gate-screen .login-brand-pill { padding: 6px 10px 6px 6px; }
+      .login-gate-screen .login-topbar { align-items: center; }
+      .login-gate-screen .login-brand-pill { flex: 1 1 auto; min-width: 0; }
+      .login-gate-screen .login-logo-crop { width: 30px; height: 30px; border-radius: 9px; }
+      .login-gate-screen .login-brand-pill img { width: 108px; height: 30px; }
+      .login-gate-screen .login-brand-copy strong { font-size: 12.5px; }
+      .login-gate-screen .login-brand-copy span {
+        font-size: 8px;
+        letter-spacing: 0.06em;
+        white-space: nowrap;
       }
-      .login-lead { display: none; }
-      .login-lead-short {
-        display: block;
-        font-size: 13.5px;
-        line-height: 1.45;
-        margin-bottom: 10px;
+      .login-gate-screen .login-status-pill { padding: 7px 8px; font-size: 8.5px; letter-spacing: 0.03em; }
+      .login-gate-screen .login-status-pill .login-glow-dot { display: none; }
+      .login-gate-screen .login-frame {
+        width: calc(100% - 20px);
+        padding: 6px 0 8px;
+        gap: 6px;
       }
-      .login-oath { display: none; }
-      .login-badge { margin-bottom: 14px; letter-spacing: 0.12em; font-size: 10px; }
-      .login-identity { gap: 12px; margin-bottom: 8px; }
-      .login-emblem { width: 64px; height: 64px; }
-      .login-logo-plate { padding: 8px 10px; border-radius: 14px; }
-      .login-logo-plate img { height: 36px; }
-      .login-logo-plate img:not([src]),
-      .login-logo-plate img[src=""] { min-height: 36px; min-width: 120px; }
-      .login-kicker { font-size: 26px; }
-      .login-stage h1 { font-size: 46px; margin-bottom: 6px; }
-      .login-rule { margin: 0 auto 10px; }
-      .login-metrics { gap: 8px; }
-      .login-metric { padding: 10px 8px; text-align: center; border-radius: 12px; }
-      .login-metric strong { font-size: 22px; margin-bottom: 4px; }
-      .login-metric span { font-size: 10.5px; }
-      .login-oath { margin-top: 12px; font-size: 10px; }
-      .login-card { padding: 16px 16px 14px; border-radius: 24px; }
-      .login-card-shell { border-radius: 26px; }
-      .login-card h2 { font-size: 28px; }
-      .login-card-kicker { margin-bottom: 8px; }
-      .login-card-lead { margin-bottom: 12px; font-size: 13px; }
-      .login-field { margin-bottom: 10px; }
-      .login-field input { height: 48px; }
-      .login-submit { height: 50px; }
-      .login-demo-note { margin-top: 12px; }
-      .login-footer-mark { display: none; }
-      .login-beams span:nth-child(2) { display: none; }
-      .login-floor { opacity: 0.4; }
+      .login-gate-screen .login-kicker { margin-bottom: 6px; font-size: 10px; }
+      .login-gate-screen .login-hero h1 { font-size: 28px; margin-bottom: 6px; }
+      .login-gate-screen .login-lead { font-size: 12.5px; line-height: 1.4; margin-bottom: 8px; }
+      .login-gate-screen .login-features { grid-template-columns: 1fr; gap: 5px; }
+      .login-gate-screen .login-feature {
+        display: grid;
+        grid-template-columns: 26px 1fr;
+        column-gap: 8px;
+        align-items: center;
+        padding: 6px 9px;
+        border-radius: 14px;
+      }
+      .login-gate-screen .login-feature-icon { width: 26px; height: 26px; margin: 0; border-radius: 8px; grid-row: span 2; }
+      .login-gate-screen .login-feature strong { font-size: 12px; margin: 0; }
+      .login-gate-screen .login-feature span { font-size: 10.5px; line-height: 1.3; }
+      .login-gate-screen .login-oath { margin-top: 6px; font-size: 10px; }
+      .login-gate-screen .login-depth { display: none; }
+      .login-gate-screen .login-card { padding: 12px 12px 10px; border-radius: 24px; }
+      .login-gate-screen .login-card-frame { border-radius: 26px; }
+      .login-gate-screen .login-card-head { margin-bottom: 8px; }
+      .login-gate-screen .login-emblem { width: 42px; height: 42px; border-radius: 13px; }
+      .login-gate-screen .login-emblem img { width: 150px; height: 42px; }
+      .login-gate-screen .login-card h2 { font-size: 22px; }
+      .login-gate-screen .login-card-lead { margin-bottom: 8px; font-size: 12.5px; }
+      .login-gate-screen .login-field { margin-bottom: 8px; }
+      .login-gate-screen .login-field input { height: 42px; }
+      .login-gate-screen .login-submit { height: 44px; }
+      .login-gate-screen .login-demo-note { margin-top: 8px; font-size: 11.5px; }
+      .login-gate-screen .login-card-foot { margin-top: 8px; padding-top: 8px; }
+      .login-gate-screen .login-column { display: none; }
+      .login-gate-screen .login-blob { opacity: 0.85; }
     }
-    @media (max-height: 760px) and (max-width: 560px) {
-      .login-lead, .login-lead-short, .login-oath { display: none; }
-      .login-metrics { margin-top: 4px; }
+    @media (max-height: 820px) and (min-width: 981px) {
+      .login-gate-screen .login-hero h1 { font-size: 58px; }
+      .login-gate-screen .login-lead { margin-bottom: 16px; }
+      .login-gate-screen .login-card { padding: 22px 22px 16px; }
     }
     @media (prefers-reduced-motion: reduce) {
-      .login-stage > *,
-      .login-card-shell,
-      .login-card-orbit,
-      .login-emblem-ring,
-      .login-emblem-ring-rev,
-      .login-beams span,
-      .login-badge-live,
-      .login-verify-core,
-      .login-verify-rings span {
+      .login-gate-screen .login-blob,
+      .login-gate-screen .login-glow-dot,
+      .login-gate-screen .login-card-frame,
+      .login-gate-screen .login-verify-core,
+      .login-gate-screen .login-verify-rings span {
         animation: none !important;
       }
       .login-gate-screen,
       .login-gate-screen.is-leaving,
-      .login-submit,
-      .login-submit::after,
-      .login-card-shell,
-      .login-verify,
-      .login-gate-screen.is-verifying .login-frame {
+      .login-gate-screen .login-feature,
+      .login-gate-screen .login-card-frame,
+      .login-gate-screen .login-submit,
+      .login-gate-screen .login-verify {
         transition: none !important;
       }
-      .login-spotlight { display: none; }
     }
 
   </style>
@@ -2393,93 +2433,129 @@
 <body class="login-gate">
   <div class="login-gate-screen" id="loginGate" role="dialog" aria-modal="true" aria-labelledby="loginTitle">
     <div class="login-atmosphere" aria-hidden="true">
-      <canvas class="login-canvas" id="loginCanvas"></canvas>
-      <div class="login-veil"></div>
-      <div class="login-spotlight"></div>
-      <div class="login-beams"><span></span><span></span><span></span></div>
-      <div class="login-floor"></div>
-      <div class="login-grain"></div>
+      <span class="login-blob login-blob-rose"></span>
+      <span class="login-blob login-blob-gold"></span>
+      <span class="login-blob login-blob-violet"></span>
+      <span class="login-blob login-blob-ice"></span>
+      <span class="login-blob login-blob-pink"></span>
+      <svg class="login-ribbons" viewBox="0 0 1440 900" preserveAspectRatio="xMidYMid slice">
+        <defs>
+          <linearGradient id="loginRibbonA" x1="0%" y1="0%" x2="100%" y2="100%">
+            <stop offset="0%" stop-color="#ff6aa8"/>
+            <stop offset="50%" stop-color="#ffcc66"/>
+            <stop offset="100%" stop-color="#b79cff"/>
+          </linearGradient>
+          <linearGradient id="loginRibbonB" x1="100%" y1="0%" x2="0%" y2="100%">
+            <stop offset="0%" stop-color="#8fd4ff"/>
+            <stop offset="52%" stop-color="#b9a2ff"/>
+            <stop offset="100%" stop-color="#ff9ec4"/>
+          </linearGradient>
+        </defs>
+        <path d="M-60 210 C 240 40, 520 340, 860 190 S 1240 40, 1520 230" fill="none" stroke="url(#loginRibbonA)" stroke-width="54" stroke-linecap="round" opacity="0.28"/>
+        <path d="M-40 690 C 280 820, 560 540, 900 700 S 1260 840, 1520 620" fill="none" stroke="url(#loginRibbonB)" stroke-width="46" stroke-linecap="round" opacity="0.26"/>
+        <path d="M40 150 C 360 30, 760 250, 1280 80" fill="none" stroke="#ffffff" stroke-width="2.2" stroke-linecap="round" opacity="0.78"/>
+      </svg>
+      <span class="login-column login-column-left"></span>
+      <span class="login-column login-column-right"></span>
+      <span class="login-grain"></span>
     </div>
 
+    <header class="login-topbar">
+      <div class="login-brand-pill">
+        <span class="login-logo-crop">
+          <img class="js-login-logo" alt="Create &amp; Reach Virtual Assistance Services" />
+        </span>
+        <div class="login-brand-copy">
+          <strong>Create &amp; Reach</strong>
+          <span>Academy · Trainee Portal</span>
+        </div>
+      </div>
+      <div class="login-topbar-right">
+        <div class="login-status-pill"><span class="login-glow-dot" aria-hidden="true"></span> Module 1 · Company Profile</div>
+        <div class="login-status-pill is-executive">Executive Onboarding</div>
+      </div>
+    </header>
+
     <div class="login-frame">
-      <section class="login-stage">
-        <div class="login-badge">
-          <span class="login-badge-live" aria-hidden="true"></span>
-          <span>Academy Portal</span>
-          <span class="login-badge-sep" aria-hidden="true"></span>
-          <span>Module 01</span>
-        </div>
-        <div class="login-identity">
-          <div class="login-emblem" aria-hidden="true">
-            <svg viewBox="0 0 160 160">
-              <defs>
-                <linearGradient id="crestStroke" x1="0%" y1="0%" x2="100%" y2="100%">
-                  <stop offset="0%" stop-color="#F6D7A2"/>
-                  <stop offset="52%" stop-color="#E2476D"/>
-                  <stop offset="100%" stop-color="#9A94C8"/>
-                </linearGradient>
-                <radialGradient id="crestAura" cx="50%" cy="50%" r="50%">
-                  <stop offset="0%" stop-color="rgba(246,215,162,0.38)"/>
-                  <stop offset="70%" stop-color="rgba(226,71,109,0.08)"/>
-                  <stop offset="100%" stop-color="rgba(246,215,162,0)"/>
-                </radialGradient>
-              </defs>
-              <circle cx="80" cy="80" r="74" fill="url(#crestAura)"/>
-              <circle class="login-emblem-ring" cx="80" cy="80" r="68" fill="none" stroke="url(#crestStroke)" stroke-width="1.1" stroke-dasharray="3 7" opacity="0.9"/>
-              <circle class="login-emblem-ring-rev" cx="80" cy="80" r="58" fill="none" stroke="rgba(247,241,230,0.28)" stroke-width="1"/>
-              <circle cx="80" cy="80" r="46" fill="rgba(8,6,14,0.55)" stroke="url(#crestStroke)" stroke-width="1.4"/>
-              <path d="M52 86c2-20 16-34 30-34 12 0 22 8 24 20" fill="none" stroke="#F6D7A2" stroke-width="2.2" stroke-linecap="round"/>
-              <path d="M58 92c8 10 22 14 36 8" fill="none" stroke="#E2476D" stroke-width="2.2" stroke-linecap="round"/>
-              <circle cx="86" cy="68" r="4.2" fill="#F6D7A2"/>
-              <circle cx="112" cy="54" r="2.2" fill="#E2476D"/>
-              <path d="M104 48c10 2 16 10 16 18" fill="none" stroke="rgba(246,215,162,0.7)" stroke-width="1.2"/>
-            </svg>
-          </div>
-          <div class="login-logo-plate">
-            <img id="loginLogo" alt="Create &amp; Reach Virtual Assistance Services" />
-          </div>
-        </div>
-        <div class="login-kicker">Create &amp; Reach</div>
-        <h1 id="loginTitle"><em>Academy</em></h1>
-        <div class="login-rule" aria-hidden="true"></div>
-        <p class="login-lead">The flagship onboarding portal for Create &amp; Reach. Step into Module 1: Company Profile — narrated stories, guided practice, and the certificate that marks a finished path.</p>
-        <p class="login-lead login-lead-short">Module 1 onboarding — stories, practice, and your certificate.</p>
-        <ul class="login-metrics">
-          <li class="login-metric"><strong>05</strong><span>Guided lessons</span></li>
-          <li class="login-metric"><strong>26</strong><span>Slides in each story</span></li>
-          <li class="login-metric"><strong>100</strong><span>Certificate at the finish</span></li>
+      <section class="login-hero">
+        <div class="login-kicker">Welcome to the Academy</div>
+        <h1 id="loginTitle">
+          <span>A brighter way</span>
+          <span>to begin your</span>
+          <span class="login-gradient-line">Create &amp; Reach</span>
+          <span>journey.</span>
+        </h1>
+        <p class="login-lead">The flagship trainee portal for Module 1: Company Profile — narrated stories, guided practice, and the certificate that marks a finished path.</p>
+        <ul class="login-features">
+          <li class="login-feature">
+            <div class="login-feature-icon rose" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M5 5.5A2.5 2.5 0 0 1 7.5 3H19v16H7.5A2.5 2.5 0 0 0 5 21.5V5.5z"/><path d="M5 18.5A2.5 2.5 0 0 1 7.5 16H19"/></svg>
+            </div>
+            <strong>05 guided lessons</strong>
+            <span>From our origin story to culture and community.</span>
+          </li>
+          <li class="login-feature">
+            <div class="login-feature-icon gold" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M8 9h8M8 12h8M8 15h5"/></svg>
+            </div>
+            <strong>26 story slides</strong>
+            <span>Vision, values, leadership, services, and tools.</span>
+          </li>
+          <li class="login-feature">
+            <div class="login-feature-icon violet" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="9" r="5"/><path d="M8.5 13.5 7 21l5-2.4L17 21l-1.5-7.5"/></svg>
+            </div>
+            <strong>Official certificate</strong>
+            <span>Unlocked when Module 1 is complete.</span>
+          </li>
         </ul>
-        <p class="login-oath">#ONECREATEANDREACH</p>
+        <p class="login-oath"><span class="login-gem" aria-hidden="true"></span> #ONECREATEANDREACH</p>
       </section>
 
-      <section class="login-card-shell">
-        <div class="login-card-orbit" aria-hidden="true"></div>
-        <div class="login-card">
-          <div class="login-card-kicker">Trainee gate</div>
-          <h2>Enter the Academy</h2>
-          <p class="login-card-lead">Any details open the lessons. This demonstration never checks an account.</p>
-          <form id="loginForm" autocomplete="off" novalidate>
-            <div class="login-field">
-              <label for="loginEmail">Email or name</label>
-              <div class="login-input-wrap">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M4 7l8 6 8-6"/></svg>
-                <input id="loginEmail" name="academy-email" type="text" inputmode="email" placeholder="trainee@createandreach.com" autocomplete="off" />
+      <section class="login-card-stage">
+        <div class="login-depth login-depth-a" aria-hidden="true"></div>
+        <div class="login-depth login-depth-b" aria-hidden="true"></div>
+        <div class="login-card-frame">
+          <div class="login-card">
+            <div class="login-card-head">
+              <div class="login-emblem">
+                <img class="js-login-logo" alt="" />
+              </div>
+              <div>
+                <div class="login-card-kicker">Trainee sign-in</div>
+                <h2>Enter the Academy</h2>
               </div>
             </div>
-            <div class="login-field">
-              <label for="loginPassword">Password</label>
-              <div class="login-input-wrap">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>
-                <input id="loginPassword" name="academy-password" type="password" placeholder="Enter any password" autocomplete="new-password" />
-                <button type="button" class="login-toggle-pass" id="loginTogglePass" aria-label="Show password" aria-pressed="false">
-                  <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg>
-                </button>
+            <p class="login-card-lead">Sign in to open Module 1: Company Profile. This is a demonstration entrance.</p>
+            <form id="loginForm" autocomplete="off" novalidate>
+              <div class="login-field">
+                <label for="loginEmail">Email or name</label>
+                <div class="login-input-wrap">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M4 7l8 6 8-6"/></svg>
+                  <input id="loginEmail" name="academy-email" type="text" inputmode="email" placeholder="trainee@createandreach.com" autocomplete="off" />
+                </div>
               </div>
+              <div class="login-field">
+                <label for="loginPassword">Password</label>
+                <div class="login-input-wrap">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>
+                  <input id="loginPassword" name="academy-password" type="password" placeholder="Enter any password" autocomplete="new-password" />
+                  <button type="button" class="login-toggle-pass" id="loginTogglePass" aria-label="Show password" aria-pressed="false">
+                    <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg>
+                  </button>
+                </div>
+              </div>
+              <button type="submit" class="login-submit" id="loginSubmit">
+                <span>Enter the Academy</span>
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+              </button>
+            </form>
+            <p class="login-demo-note">Demo portal — any details open the lessons; nothing is saved or sent.</p>
+            <div class="login-card-foot">
+              <span>Create &amp; Reach Academy</span>
+              <span>Module 01</span>
             </div>
-            <button type="submit" class="login-submit" id="loginSubmit">Enter the Academy</button>
-          </form>
-          <p class="login-demo-note">Demonstration only. Whatever you type opens the lessons immediately. Nothing is saved or sent.</p>
-          <div class="login-footer-mark">Create &amp; Reach · Executive Academy</div>
+          </div>
         </div>
       </section>
     </div>
@@ -4195,9 +4271,11 @@
 
 
     function hydrateLoginLogo() {
-      const logo = document.getElementById("loginLogo");
       const source = document.querySelector(".sidebar-brand img");
-      if (logo && source && source.src) logo.src = source.src;
+      if (!source || !source.src) return;
+      document.querySelectorAll(".js-login-logo").forEach((logo) => {
+        logo.src = source.src;
+      });
     }
 
     function clearLoginFields() {
@@ -4215,7 +4293,6 @@
       const gate = document.getElementById("loginGate");
       if (gate) gate.classList.add("is-gone");
       document.body.classList.remove("login-gate");
-      if (window.cnrStopLoginAtmosphere) window.cnrStopLoginAtmosphere();
       if (!state.onboarded) openWelcomeModal(false);
     }
 
@@ -4229,7 +4306,8 @@
       if (submit) {
         submit.disabled = true;
         submit.setAttribute("aria-busy", "true");
-        submit.textContent = "Opening the portal";
+        const label = submit.querySelector("span");
+        if (label) label.textContent = "Opening the portal";
       }
       clearLoginFields();
       if (prefersReducedMotion()) {
@@ -4241,8 +4319,8 @@
       gate.classList.add("is-verifying");
       window.setTimeout(() => {
         gate.classList.add("is-leaving");
-      }, 980);
-      window.setTimeout(revealAcademy, 1680);
+      }, 900);
+      window.setTimeout(revealAcademy, 1560);
     }
 
     function toggleLoginPassword() {
@@ -4256,213 +4334,7 @@
     }
 
     function startLoginAtmosphere() {
-      const canvas = document.getElementById("loginCanvas");
-      const gate = document.getElementById("loginGate");
-      if (!canvas || !gate) return;
-      const ctx = canvas.getContext("2d", { alpha: true });
-      if (!ctx) return;
-
-      const reduce = prefersReducedMotion();
-      const pointer = { x: 0.42, y: 0.4, tx: 0.42, ty: 0.4 };
-      let stars = [];
-      let raf = 0;
-      let running = false;
-      let width = 0;
-      let height = 0;
-
-      function starCount() {
-        return width < 700 ? 46 : 84;
-      }
-
-      function seed() {
-        stars = [];
-        const count = starCount();
-        for (let i = 0; i < count; i++) {
-          const roll = Math.random();
-          stars.push({
-            x: Math.random(),
-            y: Math.random(),
-            z: 0.35 + Math.random() * 0.65,
-            r: 0.45 + Math.random() * 1.35,
-            p: Math.random() * Math.PI * 2,
-            tone: roll < 0.16 ? "gold" : roll < 0.32 ? "rose" : "ivory"
-          });
-        }
-      }
-
-      function resize() {
-        const dpr = Math.min(window.devicePixelRatio || 1, 2);
-        width = gate.clientWidth || window.innerWidth;
-        height = gate.clientHeight || window.innerHeight;
-        canvas.width = Math.max(1, Math.floor(width * dpr));
-        canvas.height = Math.max(1, Math.floor(height * dpr));
-        canvas.style.width = width + "px";
-        canvas.style.height = height + "px";
-        ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-        seed();
-        if (reduce) draw(0);
-      }
-
-      function drawAurora(t) {
-        const bands = [
-          { y: 0.26, amp: 64, freq: 1.15, phase: 0.2, color: "rgba(226, 71, 109, 0.16)" },
-          { y: 0.46, amp: 82, freq: 0.85, phase: 1.6, color: "rgba(240, 201, 138, 0.11)" },
-          { y: 0.64, amp: 54, freq: 1.45, phase: 2.4, color: "rgba(138, 128, 186, 0.14)" }
-        ];
-        bands.forEach((band) => {
-          const base = height * band.y + (pointer.y - 0.5) * 36;
-          ctx.beginPath();
-          ctx.moveTo(0, base);
-          for (let x = 0; x <= width; x += 10) {
-            const n = x / Math.max(width, 1);
-            const y = base
-              + Math.sin(n * Math.PI * 2 * band.freq + t * 0.00032 + band.phase) * band.amp
-              + Math.sin(n * Math.PI * 4.2 + t * 0.00018 + band.phase) * 16
-              + (pointer.x - 0.5) * 28;
-            ctx.lineTo(x, y);
-          }
-          ctx.lineTo(width, height);
-          ctx.lineTo(0, height);
-          ctx.closePath();
-          const gradient = ctx.createLinearGradient(0, base - 90, 0, base + 210);
-          gradient.addColorStop(0, "rgba(0,0,0,0)");
-          gradient.addColorStop(0.42, band.color);
-          gradient.addColorStop(1, "rgba(0,0,0,0)");
-          ctx.fillStyle = gradient;
-          ctx.fill();
-        });
-      }
-
-      function drawOrbits(t) {
-        const cx = width * (width < 980 ? 0.5 : 0.3) + (pointer.x - 0.5) * 22;
-        const cy = height * 0.42 + (pointer.y - 0.5) * 14;
-        ctx.save();
-        ctx.translate(cx, cy);
-        for (let i = 0; i < 3; i++) {
-          ctx.beginPath();
-          ctx.ellipse(0, 0, 150 + i * 62, 58 + i * 22, -0.42 + i * 0.12 + t * 0.00004, 0, Math.PI * 2);
-          ctx.strokeStyle = i === 1 ? "rgba(240, 201, 138, 0.26)" : "rgba(247, 241, 230, 0.12)";
-          ctx.lineWidth = 1;
-          ctx.stroke();
-        }
-        const angle = t * 0.00038;
-        const jewelX = Math.cos(angle) * 212;
-        const jewelY = Math.sin(angle) * 80;
-        const glow = ctx.createRadialGradient(jewelX, jewelY, 0, jewelX, jewelY, 16);
-        glow.addColorStop(0, "rgba(246, 215, 162, 0.95)");
-        glow.addColorStop(0.35, "rgba(226, 71, 109, 0.35)");
-        glow.addColorStop(1, "rgba(246, 215, 162, 0)");
-        ctx.fillStyle = glow;
-        ctx.beginPath();
-        ctx.arc(jewelX, jewelY, 16, 0, Math.PI * 2);
-        ctx.fill();
-        ctx.restore();
-      }
-
-      function drawConstellation(t) {
-        const points = stars.map((star) => {
-          const driftX = Math.sin(t * 0.00014 + star.p) * 0.01 * star.z;
-          const driftY = Math.cos(t * 0.00011 + star.p) * 0.01 * star.z;
-          const pull = 0.035 * star.z;
-          return {
-            x: (star.x + driftX + (pointer.x - star.x) * pull) * width,
-            y: (star.y + driftY + (pointer.y - star.y) * pull) * height,
-            star
-          };
-        });
-        const limit = width < 700 ? 108 : 132;
-        const limit2 = limit * limit;
-        ctx.lineWidth = 1;
-        for (let i = 0; i < points.length; i++) {
-          for (let j = i + 1; j < points.length; j++) {
-            const dx = points[i].x - points[j].x;
-            const dy = points[i].y - points[j].y;
-            const d2 = dx * dx + dy * dy;
-            if (d2 < limit2) {
-              const alpha = (1 - Math.sqrt(d2) / limit) * 0.2;
-              ctx.strokeStyle = "rgba(246, 220, 180, " + alpha.toFixed(3) + ")";
-              ctx.beginPath();
-              ctx.moveTo(points[i].x, points[i].y);
-              ctx.lineTo(points[j].x, points[j].y);
-              ctx.stroke();
-            }
-          }
-        }
-        points.forEach((point) => {
-          ctx.beginPath();
-          ctx.arc(point.x, point.y, point.star.r, 0, Math.PI * 2);
-          ctx.fillStyle = point.star.tone === "gold"
-            ? "rgba(246, 215, 162, 0.92)"
-            : point.star.tone === "rose"
-              ? "rgba(255, 176, 196, 0.82)"
-              : "rgba(255, 255, 255, 0.78)";
-          ctx.fill();
-        });
-      }
-
-      function drawVignette() {
-        const vignette = ctx.createRadialGradient(width * 0.5, height * 0.46, width * 0.18, width * 0.5, height * 0.5, Math.max(width, height) * 0.72);
-        vignette.addColorStop(0, "rgba(0,0,0,0)");
-        vignette.addColorStop(1, "rgba(5, 4, 10, 0.5)");
-        ctx.fillStyle = vignette;
-        ctx.fillRect(0, 0, width, height);
-      }
-
-      function draw(t) {
-        ctx.clearRect(0, 0, width, height);
-        drawAurora(t);
-        drawOrbits(t);
-        drawConstellation(t);
-        drawVignette();
-      }
-
-      function frame(t) {
-        if (!running) return;
-        pointer.x += (pointer.tx - pointer.x) * 0.06;
-        pointer.y += (pointer.ty - pointer.y) * 0.06;
-        draw(t);
-        raf = window.requestAnimationFrame(frame);
-      }
-
-      function onPointer(event) {
-        const rect = gate.getBoundingClientRect();
-        if (!rect.width || !rect.height) return;
-        pointer.tx = (event.clientX - rect.left) / rect.width;
-        pointer.ty = (event.clientY - rect.top) / rect.height;
-        gate.style.setProperty("--mx", (pointer.tx * 100).toFixed(2) + "%");
-        gate.style.setProperty("--my", (pointer.ty * 100).toFixed(2) + "%");
-      }
-
-      function onVisibility() {
-        if (document.hidden) {
-          running = false;
-          window.cancelAnimationFrame(raf);
-          return;
-        }
-        if (!reduce && !gate.classList.contains("is-gone") && document.body.classList.contains("login-gate")) {
-          running = true;
-          raf = window.requestAnimationFrame(frame);
-        }
-      }
-
-      window.cnrStopLoginAtmosphere = function () {
-        running = false;
-        window.cancelAnimationFrame(raf);
-        window.removeEventListener("pointermove", onPointer);
-        window.removeEventListener("resize", resize);
-        document.removeEventListener("visibilitychange", onVisibility);
-      };
-
-      window.addEventListener("pointermove", onPointer, { passive: true });
-      window.addEventListener("resize", resize);
-      document.addEventListener("visibilitychange", onVisibility);
-      resize();
-      if (reduce) {
-        draw(0);
-        return;
-      }
-      running = true;
-      raf = window.requestAnimationFrame(frame);
+      // Ambient motion is handled by scoped CSS on the pearl login screen.
     }
 
     // Init
