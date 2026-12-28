@@ -34,7 +34,7 @@
       --shadow-lg: 0 28px 60px rgba(196, 90, 160, 0.16);
       --radius: 20px;
       --sidebar-w: 318px;
-      --pearl-glass: linear-gradient(180deg, rgba(255, 255, 255, 0.92), rgba(255, 252, 255, 0.78));
+      --pearl-glass: linear-gradient(180deg, rgba(255, 255, 255, 0.86), rgba(255, 252, 255, 0.78));
       --pearl-inset: inset 0 1px 0 rgba(255, 255, 255, 0.95);
       --iris-border: linear-gradient(135deg, #ff8fbe, #ffd48a, #ffffff, #c4b0ff, #8fd4ff);
       --cta: linear-gradient(100deg, #e63e7a 0%, #f06a4a 46%, #d9a441 100%);
@@ -60,7 +60,7 @@
       color: var(--pink);
     }
 
-    /* Soft pearl atmosphere behind the LMS after login */
+    /* Exact login-gate Luminous Pearl atmosphere behind the LMS after sign-in */
     .lms-atmosphere {
       position: fixed;
       inset: 0;
@@ -70,54 +70,76 @@
       background-color: #fbf9fc;
       background-image:
         radial-gradient(900px 520px at 12% 8%, rgba(255, 255, 255, 0.95), transparent 58%),
-        radial-gradient(760px 480px at 88% 18%, rgba(255, 236, 246, 0.55), transparent 60%),
-        radial-gradient(820px 540px at 70% 92%, rgba(232, 236, 255, 0.5), transparent 62%),
+        radial-gradient(760px 480px at 88% 18%, rgba(255, 236, 246, 0.7), transparent 60%),
+        radial-gradient(820px 540px at 70% 92%, rgba(232, 236, 255, 0.72), transparent 62%),
         linear-gradient(150deg, #fffefe 0%, #fbf6fb 42%, #f4f1fb 78%, #f7f4fd 100%);
     }
     body.login-gate .lms-atmosphere { display: none; }
     .lms-blob {
       position: absolute;
       border-radius: 50%;
-      filter: blur(42px);
+      filter: blur(34px);
       mix-blend-mode: multiply;
-      opacity: 0.38;
-      animation: lmsAuroraDrift 22s ease-in-out infinite;
+      animation: loginAuroraDrift 18s ease-in-out infinite;
     }
     .lms-blob-rose {
-      width: 380px; height: 280px;
-      left: -90px; top: 80px;
-      background: rgba(230, 62, 122, 0.42);
+      width: 420px; height: 320px;
+      left: -80px; top: 40px;
+      background: rgba(255, 70, 142, 0.74);
     }
     .lms-blob-gold {
-      width: 340px; height: 250px;
-      right: -50px; top: 40px;
-      background: rgba(217, 164, 65, 0.4);
-      animation-delay: -6s;
-      animation-duration: 24s;
+      width: 380px; height: 280px;
+      right: -40px; top: 70px;
+      background: rgba(255, 190, 86, 0.74);
+      animation-delay: -4s;
+      animation-duration: 20s;
     }
     .lms-blob-violet {
-      width: 420px; height: 300px;
-      left: 38%; top: 36%;
-      background: rgba(139, 108, 240, 0.32);
-      animation-delay: -10s;
-      animation-duration: 26s;
+      width: 460px; height: 340px;
+      left: 34%; top: 28%;
+      background: rgba(142, 98, 255, 0.66);
+      animation-delay: -8s;
+      animation-duration: 22s;
     }
     .lms-blob-ice {
-      width: 360px; height: 260px;
-      right: 10%; bottom: -50px;
-      background: rgba(111, 199, 242, 0.34);
-      animation-delay: -14s;
+      width: 400px; height: 300px;
+      right: 8%; bottom: -40px;
+      background: rgba(88, 190, 255, 0.68);
+      animation-delay: -11s;
     }
+    .lms-blob-pink {
+      width: 340px; height: 260px;
+      left: 8%; bottom: 4%;
+      background: rgba(255, 104, 160, 0.5);
+      animation-delay: -6s;
+      animation-duration: 19s;
+    }
+    .lms-ribbons {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+    }
+    .lms-column {
+      position: absolute;
+      top: 0;
+      bottom: 0;
+      width: 1px;
+      background: linear-gradient(180deg, transparent, rgba(255, 255, 255, 0.85), rgba(196, 176, 255, 0.28), transparent);
+      opacity: 0.7;
+    }
+    .lms-column-left { left: 7.2%; }
+    .lms-column-right { left: 92.4%; }
     .lms-grain {
       position: absolute;
       inset: 0;
-      opacity: 0.028;
+      opacity: 0.035;
       background-image: radial-gradient(rgba(28, 20, 48, 0.9) 0.6px, transparent 0.7px);
       background-size: 7px 7px;
     }
-    @keyframes lmsAuroraDrift {
-      0%, 100% { transform: translate3d(0, 0, 0) scale(1); }
-      50% { transform: translate3d(22px, -14px, 0) scale(1.05); }
+    @media (max-width: 560px) {
+      .lms-column { display: none; }
+      .lms-blob { opacity: 0.85; }
     }
 
     /* Layout */
@@ -131,9 +153,9 @@
     /* Sidebar */
     .sidebar {
       width: var(--sidebar-w);
-      background: rgba(255, 255, 255, 0.78);
-      backdrop-filter: blur(22px);
-      -webkit-backdrop-filter: blur(22px);
+      background: rgba(255, 255, 255, 0.82);
+      backdrop-filter: blur(20px);
+      -webkit-backdrop-filter: blur(20px);
       border-right: 1px solid rgba(255, 255, 255, 0.82);
       box-shadow: 12px 0 40px rgba(92, 64, 140, 0.08), var(--pearl-inset);
       display: flex;
@@ -487,7 +509,7 @@
       position: sticky;
       top: 0;
       z-index: 30;
-      background: rgba(251, 249, 252, 0.72);
+      background: rgba(255, 255, 255, 0.8);
       backdrop-filter: blur(20px);
       -webkit-backdrop-filter: blur(20px);
       border-bottom: 1px solid rgba(255, 255, 255, 0.78);
@@ -609,8 +631,8 @@
         radial-gradient(220px 140px at 0% 0%, rgba(255, 143, 190, 0.2), transparent 70%),
         radial-gradient(220px 140px at 100% 100%, rgba(143, 212, 255, 0.22), transparent 70%),
         var(--pearl-glass);
-      backdrop-filter: blur(22px);
-      -webkit-backdrop-filter: blur(22px);
+      backdrop-filter: blur(20px);
+      -webkit-backdrop-filter: blur(20px);
       box-shadow: var(--shadow-md), var(--pearl-inset);
       border: 1px solid transparent;
       background-clip: padding-box;
@@ -835,15 +857,15 @@
 
     /* Cinematic Narrated Story Slideshow Player */
     .story-player {
-      background: rgba(255, 255, 255, 0.8);
+      background: rgba(255, 255, 255, 0.82);
       border-radius: 22px;
       overflow: hidden;
       margin-bottom: 26px;
       box-shadow: var(--shadow-lg), var(--pearl-inset);
       border: 1px solid rgba(255, 255, 255, 0.92);
       color: var(--text);
-      backdrop-filter: blur(18px);
-      -webkit-backdrop-filter: blur(18px);
+      backdrop-filter: blur(20px);
+      -webkit-backdrop-filter: blur(20px);
       position: relative;
     }
     .story-player::before {
@@ -1017,7 +1039,11 @@
       z-index: 7;
       transition: opacity 0.25s ease;
     }
-    .story-caption-wrap.hidden { opacity: 0; }
+    .story-caption-wrap.hidden { opacity: 0; visibility: hidden; }
+    .story-stage:has(#storyPlayOverlay:not(.hidden)) .story-caption-wrap {
+      opacity: 0;
+      visibility: hidden;
+    }
     .story-caption {
       background: rgba(255, 255, 255, 0.88);
       backdrop-filter: blur(10px);
@@ -1156,8 +1182,8 @@
       padding: 24px;
       margin-bottom: 22px;
       box-shadow: var(--shadow-sm), var(--pearl-inset);
-      backdrop-filter: blur(18px);
-      -webkit-backdrop-filter: blur(18px);
+      backdrop-filter: blur(20px);
+      -webkit-backdrop-filter: blur(20px);
     }
     .card-header {
       display: flex;
@@ -1799,12 +1825,14 @@
       background:
         radial-gradient(circle at top right, rgba(255, 143, 190, 0.16), transparent 42%),
         radial-gradient(circle at bottom left, rgba(143, 212, 255, 0.16), transparent 42%),
-        linear-gradient(180deg, rgba(255,255,255,0.96), rgba(255, 250, 253, 0.9));
+        linear-gradient(180deg, rgba(255,255,255,0.88), rgba(255, 250, 253, 0.8));
       border: none;
       border-radius: 28px;
       padding: 48px 40px;
       text-align: center;
       box-shadow: var(--shadow-lg), var(--pearl-inset);
+      backdrop-filter: blur(20px);
+      -webkit-backdrop-filter: blur(20px);
     }
     .cert-frame::before {
       content: "";
@@ -1929,7 +1957,7 @@
       position: relative;
       background:
         radial-gradient(160px 100px at 0% 0%, rgba(255, 143, 190, 0.18), transparent 70%),
-        linear-gradient(180deg, rgba(255, 255, 255, 0.94), rgba(255, 252, 255, 0.86));
+        linear-gradient(180deg, rgba(255, 255, 255, 0.88), rgba(255, 252, 255, 0.8));
       border-radius: 26px;
       max-width: 460px;
       width: 100%;
@@ -1937,7 +1965,8 @@
       text-align: center;
       box-shadow: var(--shadow-lg), var(--pearl-inset);
       border: 1px solid rgba(255, 255, 255, 0.92);
-      backdrop-filter: blur(22px);
+      backdrop-filter: blur(20px);
+      -webkit-backdrop-filter: blur(20px);
     }
     .modal-box::before {
       content: "";
@@ -2816,6 +2845,26 @@
     <span class="lms-blob lms-blob-gold"></span>
     <span class="lms-blob lms-blob-violet"></span>
     <span class="lms-blob lms-blob-ice"></span>
+    <span class="lms-blob lms-blob-pink"></span>
+    <svg class="lms-ribbons" viewBox="0 0 1440 900" preserveAspectRatio="xMidYMid slice">
+      <defs>
+        <linearGradient id="lmsRibbonA" x1="0%" y1="0%" x2="100%" y2="100%">
+          <stop offset="0%" stop-color="#ff6aa8"/>
+          <stop offset="50%" stop-color="#ffcc66"/>
+          <stop offset="100%" stop-color="#b79cff"/>
+        </linearGradient>
+        <linearGradient id="lmsRibbonB" x1="100%" y1="0%" x2="0%" y2="100%">
+          <stop offset="0%" stop-color="#8fd4ff"/>
+          <stop offset="52%" stop-color="#b9a2ff"/>
+          <stop offset="100%" stop-color="#ff9ec4"/>
+        </linearGradient>
+      </defs>
+      <path d="M-60 210 C 240 40, 520 340, 860 190 S 1240 40, 1520 230" fill="none" stroke="url(#lmsRibbonA)" stroke-width="54" stroke-linecap="round" opacity="0.28"/>
+      <path d="M-40 690 C 280 820, 560 540, 900 700 S 1260 840, 1520 620" fill="none" stroke="url(#lmsRibbonB)" stroke-width="46" stroke-linecap="round" opacity="0.26"/>
+      <path d="M40 150 C 360 30, 760 250, 1280 80" fill="none" stroke="#ffffff" stroke-width="2.2" stroke-linecap="round" opacity="0.78"/>
+    </svg>
+    <span class="lms-column lms-column-left"></span>
+    <span class="lms-column lms-column-right"></span>
     <span class="lms-grain"></span>
   </div>
   <div class="login-gate-screen" id="loginGate" role="dialog" aria-modal="true" aria-labelledby="loginTitle">
@@ -3815,7 +3864,7 @@
             '<div class="story-overlay-label">Watch &amp; Listen: ' + lesson.title + '</div>' +
             '<div class="story-overlay-sub">' + slides.length + (slides.length === 1 ? " Slide" : " Slides") + ' &middot; Guided AI Storytelling Slideshow</div>' +
           '</div>' +
-          '<div class="story-caption-wrap ' + (storyCaptionsOn ? "" : "hidden") + '" id="storyCaptionWrap">' +
+          '<div class="story-caption-wrap ' + ((storyCaptionsOn && storyHasStarted) ? "" : "hidden") + '" id="storyCaptionWrap">' +
             '<div class="story-caption" id="storyCaptionText">' + cur.script + '</div>' +
           '</div>' +
         '</div>' +
@@ -3874,12 +3923,17 @@
       if (storyPlaying) speakCurrentStorySlide();
     }
 
-    function toggleStoryCaptions() {
-      storyCaptionsOn = !storyCaptionsOn;
+    function syncStoryCaptions() {
       const wrap = document.getElementById("storyCaptionWrap");
       const btn = document.getElementById("storyCcBtn");
-      if (wrap) wrap.classList.toggle("hidden", !storyCaptionsOn);
+      const overlayActive = !storyHasStarted;
+      if (wrap) wrap.classList.toggle("hidden", !storyCaptionsOn || overlayActive);
       if (btn) btn.classList.toggle("cc-on", storyCaptionsOn);
+    }
+
+    function toggleStoryCaptions() {
+      storyCaptionsOn = !storyCaptionsOn;
+      syncStoryCaptions();
     }
 
     function toggleStoryScript() {
@@ -3959,6 +4013,7 @@
       if (prevBtn) prevBtn.disabled = storySlideIdx === 0;
       if (nextBtn) nextBtn.disabled = storySlideIdx >= slides.length - 1;
       if (overlay && storyHasStarted) overlay.classList.add("hidden");
+      syncStoryCaptions();
       if (storyHasStarted) markSlideViewed(state.currentView, storySlideIdx);
 
       slides.forEach((_, i) => {
@@ -4054,6 +4109,7 @@
       storyHasStarted = true;
       const overlay = document.getElementById("storyPlayOverlay");
       if (overlay) overlay.classList.add("hidden");
+      syncStoryCaptions();
       speakCurrentStorySlide();
     }
 
