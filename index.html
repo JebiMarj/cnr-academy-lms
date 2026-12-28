@@ -42,6 +42,7 @@
 
     * { box-sizing: border-box; margin: 0; padding: 0; }
     html, body { height: 100%; }
+    html { overflow-x: hidden; }
     body {
       font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
       background: var(--bg);
@@ -119,6 +120,12 @@
       inset: 0;
       width: 100%;
       height: 100%;
+      animation: lmsRibbonFlow 16s ease-in-out infinite;
+      transform-origin: 50% 50%;
+    }
+    @keyframes lmsRibbonFlow {
+      0%, 100% { transform: translate3d(0, 0, 0) scale(1); opacity: 1; }
+      50% { transform: translate3d(0, 12px, 0) scale(1.015); opacity: 0.9; }
     }
     .lms-column {
       position: absolute;
@@ -156,14 +163,16 @@
       background: rgba(255, 255, 255, 0.82);
       backdrop-filter: blur(20px);
       -webkit-backdrop-filter: blur(20px);
-      border-right: 1px solid rgba(255, 255, 255, 0.82);
-      box-shadow: 12px 0 40px rgba(92, 64, 140, 0.08), var(--pearl-inset);
+      border: 1px solid rgba(255, 255, 255, 0.82);
+      border-radius: 26px;
+      box-shadow: 0 18px 46px rgba(92, 64, 140, 0.12), var(--pearl-inset);
       display: flex;
       flex-direction: column;
       position: fixed;
-      top: 0; left: 0; bottom: 0;
+      top: 12px; left: 12px; bottom: 12px;
       z-index: 40;
-      transition: transform 0.25s ease;
+      overflow: hidden;
+      transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1);
     }
     .sidebar-brand {
       padding: 16px 18px 14px;
@@ -499,22 +508,25 @@
     /* Main area */
     .main-wrap {
       flex: 1;
-      margin-left: var(--sidebar-w);
+      margin-left: calc(var(--sidebar-w) + 24px);
       display: flex;
       flex-direction: column;
       min-width: 0;
+      padding: 12px 16px 0 0;
     }
 
     .topbar {
       position: sticky;
-      top: 0;
+      top: 12px;
       z-index: 30;
+      margin: 0 8px 8px 0;
       background: rgba(255, 255, 255, 0.8);
       backdrop-filter: blur(20px);
       -webkit-backdrop-filter: blur(20px);
-      border-bottom: 1px solid rgba(255, 255, 255, 0.78);
-      box-shadow: 0 10px 30px rgba(92, 64, 140, 0.06);
-      padding: 12px 28px;
+      border: 1px solid rgba(255, 255, 255, 0.86);
+      border-radius: 22px;
+      box-shadow: 0 14px 34px rgba(92, 64, 140, 0.1), var(--pearl-inset);
+      padding: 10px 16px;
       display: flex;
       align-items: center;
       justify-content: space-between;
@@ -2054,7 +2066,7 @@
     }
 
     @media print {
-      .sidebar, .topbar, .no-print, .toast, .modal-backdrop, .lms-atmosphere { display: none !important; }
+      .sidebar, .topbar, .no-print, .toast, .modal-backdrop, .lms-atmosphere, .celebrate-canvas { display: none !important; }
       .main-wrap { margin-left: 0 !important; }
       .lesson-container { max-width: 100%; padding: 0; }
       body { background: #fff; }
@@ -2063,7 +2075,376 @@
     }
 
     @media (prefers-reduced-motion: reduce) {
-      .lms-blob, .cert-frame::before { animation: none !important; }
+      .lms-blob, .lms-ribbons, .cert-frame::before, .hero-now-dot, .eq-bars i { animation: none !important; }
+    }
+
+    /* Living LMS recreation — command header, layered hero, crystal motion */
+    .header-identity { min-width: 0; }
+    .header-greeting {
+      margin-top: 2px;
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--purple-deep);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .journey-stepper {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0;
+      flex: 1 1 auto;
+      min-width: 0;
+      position: relative;
+      padding: 4px 8px;
+    }
+    .journey-node {
+      position: relative;
+      border: 0;
+      background: transparent;
+      cursor: pointer;
+      padding: 0 10px;
+      font-family: 'Outfit', sans-serif;
+      color: var(--muted);
+    }
+    .journey-node .journey-dot {
+      width: 28px;
+      height: 28px;
+      border-radius: 50%;
+      display: grid;
+      place-items: center;
+      margin: 0 auto 3px;
+      font-size: 10px;
+      font-weight: 800;
+      background: rgba(255, 255, 255, 0.78);
+      border: 1px solid rgba(255, 255, 255, 0.92);
+      box-shadow: var(--pearl-inset);
+      transition: transform 0.22s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.22s ease;
+    }
+    .journey-node .journey-label {
+      display: block;
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+    }
+    .journey-node:hover .journey-dot { transform: translateY(-2px) scale(1.06); }
+    .journey-node.active .journey-dot {
+      color: #fff;
+      background: var(--cta);
+      box-shadow: 0 0 0 4px rgba(230, 62, 122, 0.16), 0 8px 18px rgba(230, 62, 122, 0.28);
+    }
+    .journey-node.done .journey-dot {
+      color: var(--success);
+      background: var(--success-soft);
+      border-color: #b4ecd6;
+    }
+    .journey-node.locked { opacity: 0.55; cursor: not-allowed; }
+    .journey-node::after {
+      content: attr(data-tip);
+      position: absolute;
+      left: 50%;
+      top: calc(100% + 8px);
+      transform: translateX(-50%) translateY(4px);
+      background: rgba(28, 20, 48, 0.92);
+      color: #fff;
+      font-size: 11px;
+      font-weight: 600;
+      padding: 5px 8px;
+      border-radius: 8px;
+      white-space: nowrap;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.16s ease, transform 0.16s ease;
+      z-index: 40;
+    }
+    .journey-node:hover::after { opacity: 1; transform: translateX(-50%) translateY(0); }
+    .journey-link {
+      width: 28px;
+      height: 3px;
+      border-radius: 99px;
+      background: rgba(139, 108, 240, 0.16);
+      overflow: hidden;
+      flex: 0 0 28px;
+      margin-bottom: 14px;
+    }
+    .journey-link span {
+      display: block;
+      height: 100%;
+      width: 0;
+      background: linear-gradient(90deg, #e63e7a, #d9a441, #8b6cf0);
+      transition: width 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .journey-link.filled span { width: 100%; }
+    .progress-bar-fill { transition: width 0.65s cubic-bezier(0.22, 1, 0.36, 1); }
+    .nav-item.active {
+      position: relative;
+    }
+    .nav-item.active::before {
+      content: "";
+      position: absolute;
+      left: 0;
+      top: 10px;
+      bottom: 10px;
+      width: 3px;
+      border-radius: 99px;
+      background: var(--cta);
+      box-shadow: 0 0 12px rgba(230, 62, 122, 0.55);
+    }
+
+    .hero-stage {
+      position: relative;
+      margin-bottom: 24px;
+      padding: 10px 8px 0;
+    }
+    .hero-depth {
+      position: absolute;
+      inset: 18px 18px 0;
+      border-radius: 26px;
+      background: rgba(255, 255, 255, 0.42);
+      border: 1px solid rgba(255, 255, 255, 0.7);
+      box-shadow: 0 18px 40px rgba(92, 64, 140, 0.08);
+      pointer-events: none;
+    }
+    .hero-depth-a { transform: translate3d(-10px, 10px, 0) rotate(-1.2deg); }
+    .hero-depth-b { transform: translate3d(12px, 16px, 0) rotate(1.1deg); opacity: 0.7; }
+    .lesson-hero { margin-bottom: 0; z-index: 1; }
+    .lesson-hero {
+      background:
+        radial-gradient(220px 140px at 0% 0%, rgba(255, 143, 190, 0.22), transparent 70%),
+        radial-gradient(220px 140px at 100% 100%, rgba(143, 212, 255, 0.24), transparent 70%),
+        linear-gradient(180deg, rgba(255, 255, 255, 0.94), rgba(255, 252, 255, 0.9));
+    }
+    .lesson-hero h1 {
+      font-size: clamp(28px, 3.4vw, 40px);
+      background: linear-gradient(100deg, #1c1430 8%, #9d1f52 52%, #5b3fd1 100%);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+    }
+    .lesson-hero p { color: #3f3758; }
+    .hero-action, .hero-chip, .hero-now {
+      background: rgba(255, 255, 255, 0.92);
+    }
+    .hero-now {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 12px;
+      padding: 5px 12px;
+      border-radius: 99px;
+      background: rgba(255, 255, 255, 0.78);
+      border: 1px solid rgba(255, 255, 255, 0.92);
+      font-family: 'Outfit', sans-serif;
+      font-size: 11px;
+      font-weight: 800;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: #b4235d;
+    }
+    .hero-now-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: #e63e7a;
+      box-shadow: 0 0 0 0 rgba(230, 62, 122, 0.45);
+      animation: heroNowPulse 1.8s ease-out infinite;
+    }
+    @keyframes heroNowPulse {
+      0% { box-shadow: 0 0 0 0 rgba(230, 62, 122, 0.45); }
+      70% { box-shadow: 0 0 0 8px rgba(230, 62, 122, 0); }
+      100% { box-shadow: 0 0 0 0 rgba(230, 62, 122, 0); }
+    }
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 18px;
+    }
+    .hero-action {
+      border: 1px solid rgba(255, 255, 255, 0.92);
+      background: rgba(255, 255, 255, 0.78);
+      color: var(--purple-deep);
+      border-radius: 99px;
+      padding: 8px 14px;
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: 12.5px;
+      font-weight: 800;
+      cursor: pointer;
+      box-shadow: var(--pearl-inset);
+      transition: transform 0.18s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.18s ease;
+    }
+    .hero-action:hover { transform: translateY(-2px) scale(1.03); box-shadow: var(--shadow-sm); }
+    .hero-action:active { transform: translateY(1px) scale(0.97); }
+    .hero-meter {
+      display: grid;
+      grid-template-columns: auto 1fr auto;
+      gap: 10px;
+      align-items: center;
+      margin-top: 18px;
+      font-size: 12px;
+      color: var(--muted);
+      font-weight: 700;
+    }
+    .hero-meter-track {
+      height: 8px;
+      border-radius: 99px;
+      background: rgba(139, 108, 240, 0.14);
+      overflow: hidden;
+    }
+    .hero-meter-fill {
+      height: 100%;
+      border-radius: inherit;
+      background: linear-gradient(90deg, #e63e7a, #d9a441, #8b6cf0);
+      transition: width 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .crystal-tilt { transform-style: preserve-3d; will-change: transform; }
+    .crystal-sheen {
+      position: absolute;
+      inset: 0;
+      border-radius: inherit;
+      pointer-events: none;
+      background: radial-gradient(circle at var(--sheen-x, 50%) var(--sheen-y, 30%), rgba(255, 255, 255, 0.55), transparent 42%);
+      opacity: 0;
+      transition: opacity 0.2s ease;
+      z-index: 2;
+    }
+    .crystal-tilt:hover .crystal-sheen { opacity: 1; }
+    .card, .vm-card, .quiz-card, .lesson-hero { position: relative; overflow: hidden; }
+    .card, .vm-card, .team-card, .event-card, .review-card, .quiz-card {
+      transition: transform 0.22s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.22s ease;
+    }
+    .card:hover, .vm-card:hover, .event-card:hover, .review-card:hover {
+      transform: translateY(-4px);
+      box-shadow: var(--shadow-md), var(--pearl-inset);
+    }
+    .card.is-lit, .vm-card.is-lit {
+      box-shadow: 0 0 0 3px rgba(255, 143, 190, 0.18), var(--shadow-md), var(--pearl-inset);
+    }
+    .team-avatar, .val-icon, .p-ico { transition: filter 0.2s ease, transform 0.2s ease; }
+    .team-card:hover .team-avatar, .flip-card:hover .val-icon, .pillar-box:hover .p-ico {
+      filter: drop-shadow(0 0 10px rgba(230, 62, 122, 0.35));
+      transform: scale(1.06);
+    }
+
+    .story-player.is-playing {
+      box-shadow: 0 0 0 4px rgba(255, 143, 190, 0.18), 0 22px 48px rgba(196, 90, 160, 0.22), var(--pearl-inset);
+    }
+    .story-player.is-playing::before {
+      animation: irisRim 2.8s linear infinite;
+      background-size: 220% 220%;
+    }
+    @keyframes irisRim {
+      0% { filter: hue-rotate(0deg); }
+      100% { filter: hue-rotate(40deg); }
+    }
+    .story-slide-img {
+      transition: opacity 0.55s ease, transform 0.7s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .story-seg {
+      height: 10px;
+      border-radius: 99px;
+    }
+    .story-seg.active {
+      box-shadow: 0 0 0 2px rgba(230, 62, 122, 0.28);
+      transform: scaleY(1.2);
+    }
+    .eq-bars {
+      display: inline-flex;
+      align-items: flex-end;
+      gap: 2px;
+      height: 12px;
+    }
+    .eq-bars i {
+      display: block;
+      width: 2.5px;
+      height: 5px;
+      border-radius: 99px;
+      background: currentColor;
+      opacity: 0.7;
+    }
+    .eq-bars.playing i { animation: eqBounce 0.7s ease-in-out infinite; }
+    .eq-bars.playing i:nth-child(2) { animation-delay: 0.12s; }
+    .eq-bars.playing i:nth-child(3) { animation-delay: 0.24s; }
+    .eq-bars.playing i:nth-child(4) { animation-delay: 0.08s; }
+    @keyframes eqBounce {
+      0%, 100% { height: 4px; }
+      50% { height: 12px; }
+    }
+    .story-btn, .btn, .timeline-tab, .filter-btn, .quiz-opt {
+      transition: transform 0.16s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.16s ease, filter 0.16s ease;
+    }
+    .story-btn:hover:not(:disabled), .btn:hover:not(:disabled) { transform: translateY(-2px) scale(1.02); }
+    .story-btn:active:not(:disabled), .btn:active:not(:disabled) { transform: translateY(1px) scale(0.97); }
+
+    .lesson-container.reveal > * {
+      animation: lmsFadeUp 0.55s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+    .lesson-container.reveal > *:nth-child(1) { animation-delay: 0.04s; }
+    .lesson-container.reveal > *:nth-child(2) { animation-delay: 0.1s; }
+    .lesson-container.reveal > *:nth-child(3) { animation-delay: 0.16s; }
+    .lesson-container.reveal > *:nth-child(4) { animation-delay: 0.22s; }
+    .lesson-container.reveal > *:nth-child(5) { animation-delay: 0.28s; }
+    @keyframes lmsFadeUp {
+      from { opacity: 0; transform: translateY(16px); }
+      to { opacity: 1; transform: none; }
+    }
+
+    .celebrate-canvas {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 95;
+    }
+    body.login-gate .celebrate-canvas { display: none; }
+    .toast.celebrate {
+      box-shadow: 0 0 0 4px rgba(255, 212, 138, 0.28), 0 18px 40px rgba(230, 62, 122, 0.22), var(--pearl-inset);
+    }
+
+    @media (max-width: 1100px) {
+      .journey-node { padding: 0 6px; }
+      .journey-link { width: 16px; flex-basis: 16px; }
+      .header-greeting { display: none; }
+    }
+    @media (max-width: 900px) {
+      .sidebar {
+        top: 8px;
+        left: 8px;
+        bottom: 8px;
+        transform: translateX(calc(-100% - 20px));
+      }
+      .main-wrap { padding: 8px 8px 0; }
+      .topbar {
+        top: 8px;
+        margin: 0 0 8px;
+        flex-wrap: wrap;
+        padding: 10px 12px;
+      }
+      .journey-stepper {
+        order: 3;
+        width: 100%;
+        justify-content: space-between;
+        padding: 6px 0 0;
+      }
+      .journey-node .journey-label { font-size: 9px; }
+      .journey-link { flex: 1 1 auto; width: auto; margin-bottom: 14px; }
+      .header-identity, .topbar-left, .topbar { overflow: hidden; }
+      .breadcrumb { max-width: min(180px, 46vw); }
+      .breadcrumb strong { display: inline-block; max-width: 100%; overflow: hidden; text-overflow: ellipsis; vertical-align: bottom; }
+      .hero-stage { padding: 6px 0 0; }
+      .hero-depth { display: none; }
+      .lesson-hero h1 { font-size: 26px; }
+      .story-controls { gap: 8px; }
+      .story-btn-group { width: 100%; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .lms-ribbons, .hero-now-dot, .eq-bars.playing i, .story-player.is-playing::before,
+      .lesson-container.reveal > *, .crystal-tilt { animation: none !important; transition: none !important; }
+      .crystal-tilt { transform: none !important; }
     }
 
 
@@ -3070,8 +3451,12 @@
       <header class="topbar">
         <div class="topbar-left">
           <button class="menu-toggle" onclick="toggleSidebar(true)" aria-label="Open menu">&#9776;</button>
-          <div class="breadcrumb" id="breadcrumb">Module 1 &rsaquo; <strong>Lesson 1.1</strong></div>
+          <div class="header-identity">
+            <div class="breadcrumb" id="breadcrumb">Module 1 &rsaquo; <strong>Lesson 1.1</strong></div>
+            <div class="header-greeting" id="headerGreeting">Welcome, Guest Trainee</div>
+          </div>
         </div>
+        <nav class="journey-stepper" id="journeyStepper" aria-label="Lesson journey"></nav>
         <div class="topbar-right">
           <div class="topbar-ring-pill" id="topbarRingPill" title="Overall course progress">
             <svg class="mini-ring-svg" viewBox="0 0 28 28" aria-hidden="true">
@@ -3109,6 +3494,7 @@
     </div>
   </div>
 
+  <canvas class="celebrate-canvas" id="celebrateCanvas" aria-hidden="true"></canvas>
   <div class="toast" id="toast"></div>
 
   <script>
@@ -3744,6 +4130,8 @@
       const displayName = state.traineeName || "Guest Trainee";
       document.getElementById("traineeNameLabel").textContent = displayName;
       document.getElementById("traineeAvatar").textContent = displayName.charAt(0).toUpperCase();
+      const greet = document.getElementById("headerGreeting");
+      if (greet) greet.textContent = "Welcome, " + displayName;
 
       let html = '<div class="module-group">';
       html += '<div class="module-header"><span>Module 1 · Company Profile</span><span class="module-tag active">' + doneCount + '/5</span></div>';
@@ -3832,7 +4220,7 @@
       const supported = "speechSynthesis" in window;
 
       const segsHtml = slides.map((s, i) =>
-        '<button class="story-seg ' + (i < storySlideIdx ? "done" : "") + '" id="storySeg-' + i + '" title="Slide ' + (i + 1) + ": " + s.title.replace(/"/g, "&quot;") + '" onclick="jumpToStorySlide(' + i + ')">' +
+        '<button class="story-seg ' + (i < storySlideIdx ? "done" : "") + (i === storySlideIdx ? " active" : "") + '" id="storySeg-' + i + '" title="Slide ' + (i + 1) + ": " + s.title.replace(/"/g, "&quot;") + '" onclick="jumpToStorySlide(' + i + ')">' +
         '<div class="story-seg-fill" id="storySegFill-' + i + '" style="width:' + (i < storySlideIdx ? "100%" : "0%") + '"></div></button>'
       ).join("");
 
@@ -3872,7 +4260,7 @@
         '<div class="story-controls">' +
           '<div class="story-btn-group">' +
             '<button class="story-btn" id="storyPrevBtn" onclick="prevStorySlide()"' + (storySlideIdx === 0 ? " disabled" : "") + '>&#9198; Prev</button>' +
-            '<button class="story-btn primary" id="storyPlayBtn" onclick="toggleStoryPlay()">&#9654; Play Story</button>' +
+            '<button class="story-btn primary" id="storyPlayBtn" onclick="toggleStoryPlay()"><span class="eq-bars" aria-hidden="true"><i></i><i></i><i></i><i></i></span><span>Play Story</span></button>' +
             '<button class="story-btn" id="storyNextBtn" onclick="nextStorySlide()"' + (storySlideIdx >= slides.length - 1 ? " disabled" : "") + '>Next &#9197;</button>' +
           '</div>' +
           '<div class="story-btn-group">' +
@@ -3972,7 +4360,13 @@
       const livePill = document.getElementById("storyLivePill");
       const img0 = document.getElementById("storyImg0");
       const img1 = document.getElementById("storyImg1");
-      if (playBtn) playBtn.innerHTML = isPlaying ? "&#9208; Pause" : "&#9654; Play Story";
+      if (playBtn) {
+        playBtn.innerHTML = (isPlaying
+          ? '<span class="eq-bars playing" aria-hidden="true"><i></i><i></i><i></i><i></i></span><span>Pause</span>'
+          : '<span class="eq-bars" aria-hidden="true"><i></i><i></i><i></i><i></i></span><span>Play Story</span>');
+      }
+      const player = document.getElementById("storyPlayer");
+      if (player) player.classList.toggle("is-playing", isPlaying);
       if (livePill) livePill.classList.toggle("active", isPlaying);
       [img0, img1].forEach(im => {
         if (im) im.classList.toggle("paused", !isPlaying);
@@ -4020,7 +4414,10 @@
         const seg = document.getElementById("storySeg-" + i);
         const fill = document.getElementById("storySegFill-" + i);
         const row = document.getElementById("storyScriptRow-" + i);
-        if (seg) seg.classList.toggle("done", i < storySlideIdx);
+        if (seg) {
+          seg.classList.toggle("done", i < storySlideIdx);
+          seg.classList.toggle("active", i === storySlideIdx);
+        }
         if (fill) fill.style.width = i < storySlideIdx ? "100%" : "0%";
         if (row) row.classList.toggle("active", i === storySlideIdx);
       });
@@ -4236,6 +4633,7 @@
           fb.textContent = "Correct! " + q.explain;
         }
         updateActivityPillsAndGate();
+        if (isQuizDone(lessonId)) celebrateMoment("Knowledge check complete");
       } else {
         if (fb) {
           fb.className = "quiz-feedback err";
@@ -4264,10 +4662,12 @@
         state.currentView = next.id;
         saveState();
         showToast(lesson.code + " complete! " + next.code + " is now unlocked!");
+        celebrateMoment(next.code + " unlocked");
       } else {
         state.currentView = "CERT";
         saveState();
         showToast("Module 1 Complete! Your official Create & Reach Certificate is unlocked!");
+        celebrateMoment("Certificate unlocked");
       }
       stopSpeech(true);
       renderAll();
@@ -4308,7 +4708,7 @@
 
     function renderQuiz(lesson) {
       const passedMap = state.quizPassed[lesson.id] || {};
-      let html = '<div class="quiz-card">';
+      let html = '<div class="quiz-card crystal-tilt" data-tilt>';
       html += '<div class="card-header"><h3 class="card-title">&#9989; End-of-Lesson Knowledge Check</h3>';
       html += '<span class="activity-pill' + (isQuizDone(lesson.id) ? " done" : "") + '" id="quizStatusPill">' + (isQuizDone(lesson.id) ? "Quiz Passed ✓" : "Answer all 3 correctly to unlock next lesson") + '</span></div>';
 
@@ -4363,7 +4763,7 @@
         const visited = state.activities.L1_timelineVisited || [];
         const ch = lesson.timeline[activeTimelineIdx] || lesson.timeline[0];
         return `
-          <div class="card">
+          <div class="card crystal-tilt" data-tilt>
             <div class="card-header">
               <h2 class="card-title">Meet Our Founder &amp; Promise</h2>
               <span class="activity-pill done">Slide 1–2</span>
@@ -4381,7 +4781,7 @@
             </div>
           </div>
 
-          <div class="card">
+          <div class="card crystal-tilt" data-tilt>
             <div class="card-header">
               <h2 class="card-title">&#128214; Interactive Story Timeline</h2>
               <span class="activity-pill ${visited.length >= 3 ? "done" : ""}" id="activityStatusPill">
@@ -4411,11 +4811,11 @@
         const flipped = state.activities.L2_valuesFlipped || [];
         return `
           <div class="vm-grid">
-            <div class="vm-card vision">
+            <div class="vm-card vision crystal-tilt" data-tilt>
               <div class="vm-label">&#127775; Our Vision</div>
               <p>To be the world's most trusted bridge for impactful work, setting the global standard for how virtual assistance empowers businesses and transforms communities.</p>
             </div>
-            <div class="vm-card mission">
+            <div class="vm-card mission crystal-tilt" data-tilt>
               <div class="vm-label">&#127919; Our Mission</div>
               <p>Our mission is to empower service business owners with high-quality, accountable virtual assistance while creating transformative career opportunities for Filipino professionals. We are the bridge that connects ambition with growth, rooted in a culture of care.</p>
             </div>
@@ -4460,7 +4860,7 @@
         const visited = state.activities.L3_teamVisited || [];
         const active = lesson.team.find(t => t.key === activeTeamKey) || lesson.team[0];
         return `
-          <div class="card">
+          <div class="card crystal-tilt" data-tilt>
             <div class="card-header">
               <h2 class="card-title">&#128101; Meet Our Leadership Team</h2>
               <span class="activity-pill ${visited.length >= 3 ? "done" : ""}" id="activityStatusPill">
@@ -4497,7 +4897,7 @@
           : lesson.tools.filter(t => t.cat === activeToolFilter);
 
         return `
-          <div class="card">
+          <div class="card crystal-tilt" data-tilt>
             <h2 class="card-title" style="margin-bottom:8px;">Professional Virtual Assistant Pillars</h2>
             <p style="font-size:14.2px;color:var(--muted);">Designed to seamlessly integrate into our clients' professional lives — lightening workloads, streamlining tasks, and empowering business growth.</p>
             <div class="pillars-grid">
@@ -4521,7 +4921,7 @@
             </div>
           </div>
 
-          <div class="card">
+          <div class="card crystal-tilt" data-tilt>
             <div class="card-header">
               <h2 class="card-title">&#128188; Specialized Partner Services</h2>
               <span class="activity-pill ${opened.length >= 3 ? "done" : ""}" id="activityStatusPill">
@@ -4539,7 +4939,7 @@
             `).join("")}
           </div>
 
-          <div class="card">
+          <div class="card crystal-tilt" data-tilt>
             <h2 class="card-title" style="margin-bottom:6px;">&#127758; Global Reach</h2>
             <p style="font-size:14px;color:var(--muted);">Create and Reach currently helps cleaning businesses across four countries:</p>
             <div class="region-grid">
@@ -4558,7 +4958,7 @@
             </div>
           </div>
 
-          <div class="card chatbot-card">
+          <div class="card chatbot-card crystal-tilt" data-tilt>
             <span class="hero-eyebrow" style="margin-bottom:10px;">&#129302; Smarter Support Starts Here</span>
             <h2 style="font-size:20px;margin-bottom:8px;">Knowledgebase AI Chatbot</h2>
             <p style="font-size:14.2px;margin-bottom:14px;">
@@ -4577,7 +4977,7 @@
       if (lesson.id === "L5") {
         const checked = state.activities.L5_pledgeChecked || [];
         return `
-          <div class="card">
+          <div class="card crystal-tilt" data-tilt>
             <h2 class="card-title" style="margin-bottom:8px;">&#127881; Company Culture &amp; Community</h2>
             <p style="font-size:14.3px;color:var(--text);margin-bottom:14px;">
               Create and Reach is truly committed to giving back to its employees and community! By organizing meaningful events and offering incentives, we show appreciation, boost morale, strengthen team bonds, and foster a positive work environment.
@@ -4592,7 +4992,7 @@
             </div>
           </div>
 
-          <div class="card">
+          <div class="card crystal-tilt" data-tilt>
             <div style="font-size:12px;font-weight:800;letter-spacing:0.1em;color:var(--pink);text-transform:uppercase;margin-bottom:4px;">Community Spotlight</div>
             <h2 class="card-title" style="margin-bottom:12px;">Kumusta Ka Na, VA?</h2>
             <img src="${ASSETS.kumusta}" alt="Kumusta Ka Na VA Community Gatherings" class="culture-banner" />
@@ -4604,7 +5004,7 @@
             </div>
           </div>
 
-          <div class="card">
+          <div class="card crystal-tilt" data-tilt>
             <h2 class="card-title" style="margin-bottom:6px;">&#11088; Real Client Impact &amp; Reviews</h2>
             <p style="font-size:13.8px;color:var(--muted);">Hear directly from business owners who partner with Create &amp; Reach VAs:</p>
             <div class="reviews-grid">
@@ -4632,7 +5032,7 @@
             </div>
           </div>
 
-          <div class="card">
+          <div class="card crystal-tilt" data-tilt>
             <div class="card-header">
               <h2 class="card-title">&#129309; #ONECREATEANDREACH Trainee Pledge</h2>
               <span class="activity-pill ${checked.length >= 3 ? "done" : ""}" id="activityStatusPill">
@@ -4667,8 +5067,10 @@
       pill.textContent = "Certified ✓";
       pill.className = "status-pill done";
 
-      document.getElementById("lessonContent").innerHTML = `
-        <div class="cert-frame">
+      renderJourneyStepper();
+      const certRoot = document.getElementById("lessonContent");
+      certRoot.innerHTML = `
+        <div class="cert-frame crystal-tilt" data-tilt>
           <img src="${ASSETS.logo}" alt="Create & Reach Virtual Assistance Services" class="cert-logo" />
           <div class="cert-eyebrow">Create &amp; Reach Academy · Certificate of Completion</div>
           <h1 class="cert-title">Module 1: Company Profile</h1>
@@ -4695,6 +5097,12 @@
           <button class="btn btn-secondary" onclick="selectLesson('L1', 0)">&larr; Review Module 1 Lessons</button>
         </div>
       `;
+      certRoot.classList.remove("reveal");
+      void certRoot.offsetWidth;
+      certRoot.classList.add("reveal");
+      clearTimeout(window.__revealTimer);
+      window.__revealTimer = setTimeout(() => certRoot.classList.remove("reveal"), 1200);
+      bindCrystalTilt();
     }
 
     function renderMain() {
@@ -4710,28 +5118,191 @@
       pill.textContent = completed ? "Completed ✓" : "In Progress";
       pill.className = "status-pill" + (completed ? " done" : "");
 
+      const lessonPct = computeLessonProgressPct(lesson.id);
       const html = `
-        <section class="lesson-hero">
-          <div class="hero-eyebrow">&#127891; Module 1 · ${lesson.code}</div>
-          <h1>${lesson.title}</h1>
-          <p>${lesson.subtitle}</p>
-          <div class="hero-meta-row">
-            <span class="hero-chip">&#9201; Est. ${lesson.duration}</span>
-            <span class="hero-chip">&#128274; Unlocks next lesson upon completion</span>
-          </div>
-        </section>
+        <div class="hero-stage">
+          <div class="hero-depth hero-depth-a" aria-hidden="true"></div>
+          <div class="hero-depth hero-depth-b" aria-hidden="true"></div>
+          <section class="lesson-hero crystal-tilt" data-tilt>
+            <div class="hero-now"><span class="hero-now-dot"></span> ${completed ? "Lesson complete" : "Now Learning"}</div>
+            <div class="hero-eyebrow">Module 1 · ${lesson.code}</div>
+            <h1>${lesson.title}</h1>
+            <p>${lesson.subtitle}</p>
+            <div class="hero-meta-row">
+              <span class="hero-chip">Est. ${lesson.duration}</span>
+              <span class="hero-chip">Unlocks next lesson upon completion</span>
+            </div>
+            <div class="hero-actions">
+              <button type="button" class="hero-action" onclick="jumpToStory()">Play Narrated Story</button>
+              <button type="button" class="hero-action" onclick="jumpToQuiz()">Jump to Quiz</button>
+              <button type="button" class="hero-action" onclick="toggleStoryScript()">Transcript</button>
+            </div>
+            <div class="hero-meter" aria-label="Lesson completion ${lessonPct}%">
+              <span>Lesson progress</span>
+              <div class="hero-meter-track"><div class="hero-meter-fill" style="width:${lessonPct}%"></div></div>
+              <strong>${lessonPct}%</strong>
+            </div>
+          </section>
+        </div>
         ${renderAudioPlayer(lesson)}
         ${renderLessonBody(lesson)}
         ${renderQuiz(lesson)}
       `;
 
-      document.getElementById("lessonContent").innerHTML = html;
+      const container = document.getElementById("lessonContent");
+      container.innerHTML = html;
+      container.classList.remove("reveal");
+      void container.offsetWidth;
+      container.classList.add("reveal");
+      clearTimeout(window.__revealTimer);
+      window.__revealTimer = setTimeout(() => container.classList.remove("reveal"), 1200);
       populateVoices();
+      bindCrystalTilt();
+      renderJourneyStepper();
+    }
+
+    function computeLessonProgressPct(lessonId) {
+      if (state.completedLessons.includes(lessonId)) return 100;
+      const lesson = LESSONS.find(l => l.id === lessonId);
+      if (!lesson) return 0;
+      const slides = STORY_SLIDES[lessonId] || [];
+      const viewed = (state.slidesViewed && state.slidesViewed[lessonId]) ? state.slidesViewed[lessonId].length : 0;
+      const slideRatio = slides.length ? Math.min(1, viewed / slides.length) : 0;
+      let actRatio = 0;
+      if (lessonId === "L1") actRatio = Math.min(1, ((state.activities.L1_timelineVisited || []).length - 1) / 2);
+      else if (lessonId === "L2") actRatio = Math.min(1, (state.activities.L2_valuesFlipped || []).length / 5);
+      else if (lessonId === "L3") actRatio = Math.min(1, ((state.activities.L3_teamVisited || []).length - 1) / 2);
+      else if (lessonId === "L4") actRatio = Math.min(1, (state.activities.L4_accordionsOpened || []).length / 3);
+      else if (lessonId === "L5") actRatio = Math.min(1, (state.activities.L5_pledgeChecked || []).length / 3);
+      const qp = state.quizPassed[lessonId] || {};
+      const rightCount = lesson.quiz.filter((_, qi) => qp[qi] === true).length;
+      const pct = (slideRatio * 30) + (Math.max(0, actRatio) * 35) + (rightCount / 3) * 35;
+      return Math.max(0, Math.min(99, Math.round(pct)));
+    }
+
+    function renderJourneyStepper() {
+      const root = document.getElementById("journeyStepper");
+      if (!root) return;
+      const currentId = state.currentView;
+      let html = "";
+      LESSONS.forEach((lesson, idx) => {
+        const unlocked = isLessonUnlocked(idx);
+        const done = state.completedLessons.includes(lesson.id);
+        const active = currentId === lesson.id;
+        const short = lesson.code.replace("Lesson ", "");
+        const cls = ["journey-node", active ? "active" : "", done ? "done" : "", unlocked ? "" : "locked"].filter(Boolean).join(" ");
+        html += '<button type="button" class="' + cls + '" data-tip="' + lesson.title.replace(/"/g, "&quot;") + '" onclick="selectLesson(\'' + lesson.id + '\', ' + idx + ')" aria-label="' + lesson.code + '">';
+        html += '<span class="journey-dot">' + (done ? "✓" : short) + "</span>";
+        html += '<span class="journey-label">' + short + "</span></button>";
+        const nextFilled = done || (idx === LESSONS.length - 1 && isCertificateUnlocked());
+        html += '<span class="journey-link' + (nextFilled ? " filled" : "") + '"><span></span></span>';
+      });
+      const certActive = currentId === "CERT";
+      const certUnlocked = isCertificateUnlocked();
+      html += '<button type="button" class="journey-node' + (certActive ? " active" : "") + (certUnlocked ? " done" : " locked") + '" data-tip="Module 1 Certificate" onclick="selectCertificate()" aria-label="Certificate">';
+      html += '<span class="journey-dot">' + (certUnlocked ? "✓" : "C") + '</span><span class="journey-label">Cert</span></button>';
+      root.innerHTML = html;
+    }
+
+    function jumpToStory() {
+      const player = document.getElementById("storyPlayer");
+      if (player) player.scrollIntoView({ behavior: prefersReducedMotion() ? "auto" : "smooth", block: "center" });
+      startStoryFromOverlay();
+    }
+
+    function jumpToQuiz() {
+      const quiz = document.querySelector(".quiz-card");
+      if (quiz) quiz.scrollIntoView({ behavior: prefersReducedMotion() ? "auto" : "smooth", block: "start" });
+    }
+
+    function bindCrystalTilt() {
+      if (prefersReducedMotion()) return;
+      document.querySelectorAll("[data-tilt]").forEach((card) => {
+        if (!card.querySelector(".crystal-sheen")) {
+          const sheen = document.createElement("span");
+          sheen.className = "crystal-sheen";
+          sheen.setAttribute("aria-hidden", "true");
+          card.appendChild(sheen);
+        }
+        if (card.dataset.tiltBound === "1") return;
+        card.dataset.tiltBound = "1";
+        card.addEventListener("pointermove", (ev) => {
+          const rect = card.getBoundingClientRect();
+          const x = (ev.clientX - rect.left) / rect.width;
+          const y = (ev.clientY - rect.top) / rect.height;
+          const rx = ((0.5 - y) * 7).toFixed(2);
+          const ry = ((x - 0.5) * 9).toFixed(2);
+          card.style.transform = "perspective(900px) rotateX(" + rx + "deg) rotateY(" + ry + "deg) translateY(-3px)";
+          card.style.setProperty("--sheen-x", (x * 100).toFixed(1) + "%");
+          card.style.setProperty("--sheen-y", (y * 100).toFixed(1) + "%");
+        });
+        card.addEventListener("pointerleave", () => {
+          card.style.transform = "";
+        });
+        card.addEventListener("click", () => {
+          if (card.classList.contains("card") || card.classList.contains("vm-card")) {
+            document.querySelectorAll(".card.is-lit, .vm-card.is-lit").forEach((el) => el.classList.remove("is-lit"));
+            card.classList.add("is-lit");
+          }
+        });
+      });
+    }
+
+    function celebrateMoment(label) {
+      const toast = document.getElementById("toast");
+      if (toast) {
+        toast.classList.add("celebrate");
+        setTimeout(() => toast.classList.remove("celebrate"), 3200);
+      }
+      if (label) showToast(label);
+      if (prefersReducedMotion()) return;
+      const canvas = document.getElementById("celebrateCanvas");
+      if (!canvas) return;
+      const ctx = canvas.getContext("2d");
+      const dpr = Math.min(window.devicePixelRatio || 1, 2);
+      canvas.width = Math.floor(window.innerWidth * dpr);
+      canvas.height = Math.floor(window.innerHeight * dpr);
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      const colors = ["#e63e7a", "#d9a441", "#8b6cf0", "#6fc7f2", "#ffffff", "#ff8fbe"];
+      const bits = Array.from({ length: 72 }, () => ({
+        x: window.innerWidth * (0.28 + Math.random() * 0.44),
+        y: window.innerHeight * 0.22,
+        vx: (Math.random() - 0.5) * 9,
+        vy: -3 - Math.random() * 6,
+        g: 0.12 + Math.random() * 0.08,
+        s: 6 + Math.random() * 7,
+        r: Math.random() * Math.PI,
+        c: colors[Math.floor(Math.random() * colors.length)],
+        life: 1
+      }));
+      const start = performance.now();
+      function frame(now) {
+        const t = (now - start) / 1400;
+        ctx.clearRect(0, 0, window.innerWidth, window.innerHeight);
+        bits.forEach((b) => {
+          b.vy += b.g;
+          b.x += b.vx;
+          b.y += b.vy;
+          b.r += 0.12;
+          b.life = Math.max(0, 1 - t);
+          ctx.save();
+          ctx.globalAlpha = b.life;
+          ctx.translate(b.x, b.y);
+          ctx.rotate(b.r);
+          ctx.fillStyle = b.c;
+          ctx.fillRect(-b.s / 2, -b.s / 2, b.s, b.s * 0.6);
+          ctx.restore();
+        });
+        if (t < 1) requestAnimationFrame(frame);
+        else ctx.clearRect(0, 0, window.innerWidth, window.innerHeight);
+      }
+      requestAnimationFrame(frame);
     }
 
     function renderAll() {
       renderSidebar();
       renderMain();
+      renderJourneyStepper();
     }
 
 
