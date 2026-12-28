@@ -16,6 +16,10 @@ Each lesson includes a **26-slide narrated Story Player**, **interactive activit
 
 Progress is stored in the browser (`localStorage`) so a trainee can resume on the same device.
 
+## Demonstration login
+
+Visitors first see a branded sign-in screen. This is a visual demonstration only: any email and password (or empty fields) open the existing lessons. Typed values are not stored, submitted, or checked against accounts.
+
 ## Deploy as a static site
 
 This repo deploys directly as a static site:
